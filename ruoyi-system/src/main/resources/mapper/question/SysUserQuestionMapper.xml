@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysUserQuestionMapper">
+
+    <resultMap type="SysUserQuestion" id="SysUserQuestionResult">
+        <result property="id"    column="id"    />
+        <result property="endUserId"    column="end_user_id"    />
+        <result property="type"    column="type"    />
+        <result property="description"    column="description"    />
+        <result property="result"    column="result"    />
+        <result property="submitTime"    column="submit_time"    />
+        <result property="realTime"    column="real_time"    />
+        <result property="realUser"    column="real_user"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectSysUserQuestionVo">
+        select id,
+               end_user_id,
+               type,
+               description,
+               result,
+               submit_time,
+               real_time,
+               real_user,
+               status
+        from sys_user_question
+    </sql>
+
+
+    <select id="selectSysUserQuestionById" parameterType="Long" resultMap="SysUserQuestionResult">
+        <include refid="selectSysUserQuestionVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectSysUserQuestionList" resultType="com.ruoyi.system.domain.vo.SysUserQuestionVo">
+        select a.id,
+        a.end_user_id endUserId,
+        b.user_name endUserName,
+        a.type,
+        a.description,
+        a.result,
+        a.submit_time submitTime,
+        a.real_time realTime,
+        a.real_user realUser,
+        c.user_name realUserName,
+        a.status
+        from sys_user_question a
+        left join sys_end_user b on a.end_user_id = b.id
+        left join sys_user c on a.real_user = c.user_id
+        <where>
+            <if test="type != null  and type != ''">and a.type = #{type}</if>
+            <if test="status != null  and status != ''">and a.status = #{status}</if>
+        </where>
+        order by a.submit_time desc
+    </select>
+
+    <insert id="insertSysUserQuestion" parameterType="SysUserQuestion" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_user_question
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="endUserId != null">end_user_id,</if>
+            <if test="type != null">type,</if>
+            <if test="description != null">description,</if>
+            <if test="result != null">result,</if>
+            <if test="submitTime != null">submit_time,</if>
+            <if test="realTime != null">real_time,</if>
+            <if test="realUser != null">real_user,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="endUserId != null">#{endUserId},</if>
+            <if test="type != null">#{type},</if>
+            <if test="description != null">#{description},</if>
+            <if test="result != null">#{result},</if>
+            <if test="submitTime != null">#{submitTime},</if>
+            <if test="realTime != null">#{realTime},</if>
+            <if test="realUser != null">#{realUser},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysUserQuestion" parameterType="SysUserQuestion">
+        update sys_user_question
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="endUserId != null">end_user_id = #{endUserId},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="submitTime != null">submit_time = #{submitTime},</if>
+            <if test="realTime != null">real_time = #{realTime},</if>
+            <if test="realUser != null">real_user = #{realUser},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysUserQuestionById" parameterType="Long">
+        delete from sys_user_question where id = #{id}
+    </delete>
+
+    <delete id="deleteSysUserQuestionByIds" parameterType="String">
+        delete from sys_user_question where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

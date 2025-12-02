@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BambooSlipsMapper">
+
+    <resultMap type="BambooSlips" id="BambooSlipsResult">
+        <result property="id" column="id"/>
+        <result property="code" column="code"/>
+        <result property="name" column="name"/>
+        <result property="note" column="note"/>
+        <result property="excavationTime" column="excavation_time"/>
+        <result property="generalCalledId" column="general_called_id"/>
+        <result property="relics" column="relics"/>
+        <result property="easternEraId" column="eastern_era_id"/>
+        <result property="easternEra" column="eastern_era"/>
+        <result property="westernEra" column="western_era"/>
+        <result property="typeId" column="type_id"/>
+        <result property="formId" column="form_id"/>
+        <result property="figureId" column="figure_id"/>
+        <result property="materialId" column="material_id"/>
+        <result property="fontId" column="font_id"/>
+        <result property="annotationProofreading" column="annotation_proofreading"/>
+        <result property="specificMaterial" column="specific_material"/>
+        <result property="integrality" column="integrality"/>
+        <result property="length" column="length"/>
+        <result property="width" column="width"/>
+        <result property="thickness" column="thickness"/>
+        <result property="path" column="path"/>
+        <result property="weight" column="weight"/>
+        <result property="longitude" column="longitude"/>
+        <result property="latitude" column="latitude"/>
+        <result property="record" column="record"/>
+        <result property="packageId" column="package_id"/>
+        <result property="associationCode" column="association_code"/>
+        <result property="collectionLocation" column="collection_location"/>
+        <result property="status" column="status"/>
+        <result property="auditBy" column="audit_by"/>
+        <result property="auditTime" column="audit_time"/>
+        <result property="releaseBy" column="release_by"/>
+        <result property="releaseTime" column="release_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectBambooSlipsVo">
+        select id,
+               code,
+               name,
+               note,
+               general_called_id,
+               relics,
+               eastern_era_id,
+               eastern_era,
+               western_era,
+               excavation_time,
+               type_id,
+               form_id,
+               figure_id,
+               material_id,
+               font_id,
+               annotation_proofreading,
+               specific_material,
+               integrality,
+               length,
+               width,
+               thickness,
+               path,
+               weight,
+               longitude,
+               latitude,
+               record,
+               package_id,
+               association_code,
+               collection_location,
+               status,
+               audit_by,
+               audit_time,
+               release_by,
+               release_time,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from bamboo_slips
+    </sql>
+
+    <select id="selectBambooSlipsList" parameterType="BambooSlips" resultMap="BambooSlipsResult">
+        <include refid="selectBambooSlipsVo"/>
+        <where>
+            <if test="code != null  and code != ''">and code like concat('%',#{code},'%')</if>
+            <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+            <if test="note != null  and note != ''">and note like concat('%', #{note}, '%')</if>
+            <if test="generalCalledId != null  and generalCalledId != ''">and general_called_id = #{generalCalledId}
+            </if>
+            <if test="relics != null  and relics != ''">and relics like concat('%', #{relics}, '%')</if>
+            <if test="easternEraId != null  and easternEraId != ''">and eastern_era_id = #{easternEraId}</if>
+            <if test="westernEra != null  and westernEra != ''">and western_era like concat('%', #{westernEra}, '%')
+            </if>
+            <if test="typeId != null  and typeId != ''">and type_id = #{typeId}</if>
+            <if test="specificMaterial != null  and specificMaterial != ''">and specific_material like concat('%',#{specificMaterial},'%')</if>
+            <if test="integrality != null  and integrality != ''">and integrality like concat('%',#{integrality},'%')</if>
+            <if test="formId != null  and formId != ''">and form_id = #{formId}</if>
+            <if test="figureId != null  and figureId != ''">and figure_id = #{figureId}</if>
+            <if test="materialId != null  and materialId != ''">and material_id = #{materialId}</if>
+            <if test="fontId != null  and fontId != ''">and font_id = #{fontId}</if>
+            <if test="record != null  and record != ''">and record = #{record}</if>
+            <if test="packageId != null  and packageId != ''">and package_id = #{packageId}</if>
+            <if test="associationCode != null  and associationCode != ''">and association_code = #{associationCode}</if>
+            <if test="collectionLocation != null  and collectionLocation != ''">and collection_location like concat('%',
+                #{collectionLocation}, '%')
+            </if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="statusScope != null and statusScope != ''">and status in (${statusScope})</if>
+            <if test="auditBy != null  and auditBy != ''">and audit_by = #{auditBy}</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''">
+                and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}
+            </if>
+            <if test="releaseBy != null  and releaseBy != ''">and release_by = #{releaseBy}</if>
+            <if test="params.beginReleaseTime != null and params.beginReleaseTime != '' and params.endReleaseTime != null and params.endReleaseTime != ''">
+                and release_time between #{params.beginReleaseTime} and #{params.endReleaseTime}
+            </if>
+            <if test="createBy != null  and createBy != ''">and create_by = #{createBy}</if>
+            <if test="createTime != null ">and create_time = #{createTime}</if>
+        </where>
+    </select>
+
+    <select id="selectBambooSlipsById" parameterType="Long" resultMap="BambooSlipsResult">
+        <include refid="selectBambooSlipsVo"/>
+        where id = #{id}
+    </select>
+    <select id="getIdByCode" resultType="java.lang.Long">
+        select id
+        from bamboo_slips
+        where code = #{code} and status = 1
+    </select>
+    <select id="getStatusById" resultType="java.lang.Integer">
+        select status
+        from bamboo_slips
+        where id = #{id}
+    </select>
+    <select id="getAnnotationsById" resultType="com.ruoyi.system.BambooSlipsAnnotation">
+        select title,
+               annotation
+        from bamboo_slips_annotation
+        where bamboo_slips_id = #{id}
+    </select>
+
+    <insert id="insertBambooSlips" parameterType="BambooSlips" useGeneratedKeys="true" keyProperty="id">
+        insert into bamboo_slips
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="code != null and code != ''">code,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="note != null and note != ''">note,</if>
+            <if test="generalCalledId != null and generalCalledId != ''">general_called_id,</if>
+            <if test="relics != null and relics != ''">relics,</if>
+            <if test="easternEraId != null and easternEraId != ''">eastern_era_id,</if>
+            <if test="easternEra != null and easternEra != ''">eastern_era,</if>
+            <if test="westernEra != null and westernEra != ''">western_era,</if>
+            <if test="excavationTime != null and excavationTime != ''">excavation_time,</if>
+            <if test="typeId != null and typeId != ''">type_id,</if>
+            <if test="formId != null and formId != ''">form_id,</if>
+            <if test="figureId != null and figureId != ''">figure_id,</if>
+            <if test="materialId != null and materialId != ''">material_id,</if>
+            <if test="fontId != null and fontId != ''">font_id,</if>
+            <if test="annotationProofreading != null and annotationProofreading != ''">annotation_proofreading,</if>
+            <if test="specificMaterial != null and specificMaterial != ''">specific_material,</if>
+            <if test="integrality != null and integrality != ''">integrality,</if>
+            <if test="length != null and length != ''">length,</if>
+            <if test="width != null and width != ''">width,</if>
+            <if test="thickness != null and thickness != ''">thickness,</if>
+            <if test="path != null and path != ''">path,</if>
+            <if test="weight != null and weight != ''">weight,</if>
+            <if test="longitude != null and longitude != ''">longitude,</if>
+            <if test="latitude != null and latitude != ''">latitude,</if>
+            <if test="record != null and record != ''">record,</if>
+            <if test="packageId != null and packageId != ''">package_id,</if>
+            <if test="associationCode != null and associationCode != ''">association_code,</if>
+            <if test="collectionLocation != null and collectionLocation != ''">collection_location,</if>
+            <if test="status != null">status,</if>
+            <if test="auditBy != null">audit_by,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="releaseBy != null">release_by,</if>
+            <if test="releaseTime != null">release_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="note != null and note != ''">#{note},</if>
+            <if test="generalCalledId != null and generalCalledId != ''">#{generalCalledId},</if>
+            <if test="relics != null and relics != ''">#{relics},</if>
+            <if test="easternEraId != null and easternEraId != ''">#{easternEraId},</if>
+            <if test="easternEra != null and easternEra != ''">#{easternEra},</if>
+            <if test="westernEra != null and westernEra != ''">#{westernEra},</if>
+            <if test="excavationTime != null and excavationTime != ''">#{excavationTime},</if>
+            <if test="typeId != null and typeId != ''">#{typeId},</if>
+            <if test="formId != null and formId != ''">#{formId},</if>
+            <if test="figureId != null and figureId != ''">#{figureId},</if>
+            <if test="materialId != null and materialId != ''">#{materialId},</if>
+            <if test="fontId != null and fontId != ''">#{fontId},</if>
+            <if test="annotationProofreading != null and annotationProofreading != ''">#{annotationProofreading},</if>
+            <if test="specificMaterial != null and specificMaterial != ''">#{specificMaterial},</if>
+            <if test="integrality != null and integrality != ''">#{integrality},</if>
+            <if test="length != null and length != ''">#{length},</if>
+            <if test="width != null and width != ''">#{width},</if>
+            <if test="thickness != null and thickness != ''">#{thickness},</if>
+            <if test="path != null and path != ''">#{path},</if>
+            <if test="weight != null and weight != ''">#{weight},</if>
+            <if test="longitude != null and longitude != ''">#{longitude},</if>
+            <if test="latitude != null and latitude != ''">#{latitude},</if>
+            <if test="record != null and record != ''">#{record},</if>
+            <if test="packageId != null and packageId != ''">#{packageId},</if>
+            <if test="associationCode != null and associationCode != ''">#{associationCode},</if>
+            <if test="collectionLocation != null and collectionLocation != ''">#{collectionLocation},</if>
+            <if test="status != null">#{status},</if>
+            <if test="auditBy != null">#{auditBy},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="releaseBy != null">#{releaseBy},</if>
+            <if test="releaseTime != null">#{releaseTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+    <insert id="batchInsertAnnotation">
+        insert into bamboo_slips_annotation(bamboo_slips_id, title, annotation)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.bambooSlipsId}, #{item.title}, #{item.annotation})
+        </foreach>
+    </insert>
+
+    <update id="updateBambooSlips" parameterType="BambooSlips">
+        update bamboo_slips
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null">code = #{code},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="note != null">note = #{note},</if>
+            <if test="generalCalledId != null">general_called_id = #{generalCalledId},</if>
+            <if test="relics != null">relics = #{relics},</if>
+            <if test="easternEraId != null">eastern_era_id = #{easternEraId},</if>
+            <if test="easternEra != null">eastern_era = #{easternEra},</if>
+            <if test="westernEra != null">western_era = #{westernEra},</if>
+            <if test="excavationTime != null">excavation_time = #{excavationTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="formId != null">form_id = #{formId},</if>
+            <if test="figureId != null">figure_id = #{figureId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="fontId != null">font_id = #{fontId},</if>
+            <if test="annotationProofreading != null">annotation_proofreading = #{annotationProofreading},</if>
+            <if test="specificMaterial != null">specific_material = #{specificMaterial},</if>
+            <if test="integrality != null">integrality = #{integrality},</if>
+            <if test="length != null">length = #{length},</if>
+            <if test="width != null">width = #{width},</if>
+            <if test="thickness != null">thickness = #{thickness},</if>
+            <if test="path != null">path = #{path},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="record != null">record = #{record},</if>
+            <if test="packageId != null">package_id = #{packageId},</if>
+            <if test="associationCode != null">association_code = #{associationCode},</if>
+            <if test="collectionLocation != null">collection_location =
+                #{collectionLocation},
+            </if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="batchUpdateStatus">
+        update bamboo_slips
+        set status = #{status}
+        <if test="auditBy != null">
+            , audit_by = #{auditBy}
+            , audit_time = now()
+        </if>
+        <if test="releaseBy != null">
+            , release_by = #{releaseBy}
+            , release_time = now()
+        </if>
+        where id in (${ids})
+    </update>
+
+    <delete id="deleteBambooSlipsById" parameterType="Long">
+        delete
+        from bamboo_slips
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteBambooSlipsByIds" parameterType="String">
+        delete from bamboo_slips where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <delete id="deleteAnnotation">
+        delete from bamboo_slips_annotation where bamboo_slips_id = #{id}
+    </delete>
+    <delete id="deleteAnnotationByIds">
+        delete from bamboo_slips_annotation where bamboo_slips_id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

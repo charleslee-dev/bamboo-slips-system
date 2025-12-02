@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-文章详情</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/articleDetails/articleDetails.css">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="container">
+        <div class="carousel">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">笔路蓝缕 开创先河一《流沙坠简》成书研究</h4>
+                    <h5 class="card-title">段战戈</h5>
+                    <h6 class="card-title">郑州师范学院档案馆</h6>
+                </div>
+                <div class="card-body">
+                    <p id="digest">
+                        <label for="digest">摘要： </label>
+                        作为简牍学的开山之作，罗振玉、王国唯合编的《流沙坠简》开创了中国简牍文书编纂的先河。《流沙坠简》创立的简牍分类法和“二重证据法
+                    </p>
+                    <p id="keyWordString">
+                        <label for="keyWordString">关键字： </label>
+                        《流沙坠简》：罗振玉：王国维：简牍学：文献编编纂：
+                    </p>
+                    <p id="DOI">
+                        <label for="DOI">DOI： </label>
+                        10.13892/.cnki.cn41-1093/.2022.04.004
+                    </p>
+                    <p id="album">
+                        <label for="album">专辑： </label>
+                        哲学与人文科学·社会科学亚辑
+                    </p>
+                    <p id="subject">
+                        <label for="subject">专题： </label>
+                        考古
+                    </p>
+                    <p id="classify">
+                        <label for="classify">分类号： </label>
+                        K877.5
+                    </p>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="downloadInfo">
+                                <button type="button" class="btn btn-primary">
+                                    <img src="../images/articleDetails/download.png" alt="">PDF下载
+                                </button>
+                                <button type="button" class="btn btn-primary">
+                                    <img src="../images/articleDetails/read.png" alt="">在线阅读
+                                </button>
+                                <div>
+                                    <p id="downloadCount">
+                                        <label for="downloadCount">下载： </label>
+                                        89
+                                    </p>
+                                    <p id="pagination">
+                                        <label for="pagination">页码： </label>
+                                        21-24
+                                    </p>
+                                    <p id="pageNum">
+                                        <label for="pageNum">页数： </label>
+                                        4
+                                    </p>
+                                </div>
+                                <div>
+                                    <p id="fileSize">
+                                        <label for="fileSize">大小： </label>
+                                        1111K
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--消息提示-->
+        <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+            <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true" data-delay="3000">
+                <div class="toast-header">
+                    <strong class="mr-auto">溫馨提醒</strong>
+                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="toast-body" id="toastString">
+
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <div id="footer"></div>
+    <script src="../js/common/ajaxUtils.js"></script>
+    <script src="../js/page/articleDetails/articleDetails.js"></script>
+</body>
+
+</html>

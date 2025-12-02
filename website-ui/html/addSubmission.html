@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-文獻投稿</title></title></title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/loginAndRegedit/addSubmission.css">
+</head>
+
+<body>
+    <div>
+        <div id="header"></div>
+        <div class="container customContainer">
+            <div class="card w-100">
+                <h4 class="card-title text-center mt-5">投稿信息</h4>
+                <div class="card-body" style="height: 60vh;">
+                    <form class="was-validated" action="/literatureResource/literatureResource/contribute" method="post" enctype="multipart/form-data" novalidate>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="name" style="width: 120px;line-height: 40px;">題名:</label>
+                                <input type="text" class="form-control" placeholder="請輸入您的題名"
+                                    id="name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="author" style="width: 120px;line-height: 40px;">作者:</label>
+                                <input type="text" class="form-control" placeholder="請輸入作者姓名"
+                                    id="author" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="authorUnit"
+                                    style="width: 120px;line-height: 40px;">作者單位 :</label>
+                                <input type="text" class="form-control" placeholder="請輸入作者單位"
+                                    id="authorUnit" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="source" style="width: 120px;line-height: 40px;">来源
+                                    :</label>
+                                <input type="text" class="form-control" placeholder="請輸入来源"
+                                    id="source" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="publishDate" style="width: 120px;line-height: 40px;">發表時間
+                                    :</label>
+                                <input type="date" class="form-control" placeholder="請輸入發表時間"
+                                    id="publishDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="keyWord" style="width: 120px;line-height: 40px;">關鍵詞
+                                    :</label>
+                                <input type="text" class="form-control" placeholder="請輸入關鍵詞"
+                                    id="keyWord" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="categoryNumber"
+                                    style="width: 120px;line-height: 40px;">分類號 :</label>
+                                <input type="text" class="form-control" placeholder="請輸入分類號"
+                                    id="categoryNumber" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="typeId" style="width: 120px;line-height: 40px;">文獻類別:</label>
+                                    <select class="form-control" id="typeId" required>
+                                        <option value='1'>期刊</option>
+                                        <option value='2'>報紙</option>
+                                        <option value='3'>國際會議</option>
+                                        <option value='4'>碩士</option>
+                                        <option value='5'>中國會議</option>
+                                        <option value='6'>博士</option>
+                                        <option value='7'>特色期刊</option>
+                                        <option value='8'>輯刊</option>
+                                    </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="excerpt"
+                                    style="width: 120px;line-height: 40px;">摘要:</label>
+                                <input type="text" class="form-control" placeholder="請輸入摘要"
+                                    id="excerpt" required>
+                                <input type="text" class="form-control" placeholder="請輸入摘要"
+                                       id="token" required>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group">
+                            <div style="display: flex;">
+                                <label for="excerpt"
+                                    style="width: 120px;line-height: 40px;">原文附件:</label>
+                                    <input type="file" class="form-control-file" id="annex">
+                            </div>
+                        </div> -->
+                        <button type="button" class="btn"
+                            style="width: 100%;height: 50px;background-color: #7F2C2C;color: white;"
+                            onclick="doLogin()">提交审核</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!--消息提示-->
+        <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+            <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true"
+                data-delay="3000">
+                <div class="toast-header">
+                    <strong class="mr-auto">溫馨提醒</strong>
+                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="toast-body" id="toastString">
+                    請輸入搜索内容
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+    <script src="../js/common/ajaxUtils.js"></script>
+    <script src="../js/common/bs-custom-file-input.min.js"></script>
+    <script src="../js/page/loginAndRegedit/addSubmission.js"></script>
+</body>
+
+</html>

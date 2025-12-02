@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.CharacterPatternMapper">
+
+    <resultMap type="CharacterPattern" id="CharacterPatternResult">
+        <result property="id" column="id"/>
+        <result property="image" column="image"/>
+        <result property="code" column="code"/>
+        <result property="chineseCharacter" column="chinese_character"/>
+        <result property="annotation" column="annotation"/>
+        <result property="pinyin" column="pinyin"/>
+        <result property="fontId" column="font_id"/>
+        <result property="associationCode" column="association_code"/>
+        <result property="markPosition" column="mark_position"/>
+        <result property="status" column="status"/>
+        <result property="auditBy" column="audit_by"/>
+        <result property="auditTime" column="audit_time"/>
+        <result property="releaseBy" column="release_by"/>
+        <result property="releaseTime" column="release_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectCharacterPatternVo">
+        select id,
+               image,
+               code,
+               chinese_character,
+               annotation,
+               pinyin,
+               font_id,
+               association_code,
+               mark_position,
+               status,
+               audit_by,
+               audit_time,
+               release_by,
+               release_time,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from character_pattern
+    </sql>
+
+    <select id="selectCharacterPatternList" parameterType="CharacterPattern" resultMap="CharacterPatternResult">
+        <include refid="selectCharacterPatternVo"/>
+        <where>
+            <if test="image != null  and image != ''">and image = #{image}</if>
+            <if test="code != null  and code != ''">and code = #{code}</if>
+            <if test="chineseCharacter != null  and chineseCharacter != ''">and chinese_character =
+                #{chineseCharacter}
+            </if>
+            <if test="annotation != null  and annotation != ''">and annotation = #{annotation}</if>
+            <if test="pinyin != null  and pinyin != ''">and pinyin = #{pinyin}</if>
+            <if test="fontId != null  and fontId != ''">and font_id = #{fontId}</if>
+            <if test="associationCode != null  and associationCode != ''">and association_code = #{associationCode}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="statusScope != null and statusScope != ''">and status in (${statusScope})</if>
+            <if test="auditBy != null  and auditBy != ''">and audit_by like concat('%', #{auditBy}, '%')</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''">
+                and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}
+            </if>
+            <if test="releaseBy != null  and releaseBy != ''">and release_by like concat('%', #{releaseBy}, '%')</if>
+            <if test="params.beginReleaseTime != null and params.beginReleaseTime != '' and params.endReleaseTime != null and params.endReleaseTime != ''">
+                and release_time between #{params.beginReleaseTime} and #{params.endReleaseTime}
+            </if>
+            <if test="createBy != null  and createBy != ''">and create_by like concat('%', #{createBy}, '%')</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''">
+                and create_time between #{params.beginCreateTime} and #{params.endCreateTime}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectCharacterPatternById" parameterType="Long" resultMap="CharacterPatternResult">
+        <include refid="selectCharacterPatternVo"/>
+        where id = #{id}
+    </select>
+    <select id="getCharacterPatternCodeByAssociationCode" resultType="java.lang.Integer">
+        select count(1)
+        from character_pattern
+        where association_code = #{associationCode} and chinese_character = #{chineseCharacter}
+    </select>
+    <select id="bambooSlipsImageMark" resultType="com.ruoyi.system.domain.CharacterPattern">
+        select code,
+               image,
+               chinese_character chineseCharacter,
+               annotation,
+               mark_position     markPosition
+        from character_pattern
+        where mark_img_id = #{imgId}
+    </select>
+
+    <insert id="insertCharacterPattern" parameterType="CharacterPattern" useGeneratedKeys="true" keyProperty="id">
+        insert into character_pattern
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="image != null and image != ''">image,</if>
+            <if test="code != null and code != ''">code,</if>
+            <if test="chineseCharacter != null and chineseCharacter != ''">chinese_character,</if>
+            <if test="annotation != null and annotation != ''">annotation,</if>
+            <if test="pinyin != null and pinyin != ''">pinyin,</if>
+            <if test="fontId != null and fontId != ''">font_id,</if>
+            <if test="associationCode != null and associationCode != ''">association_code,</if>
+            <if test="status != null">status,</if>
+            <if test="markImgId != null">mark_img_id,</if>
+            <if test="markPosition != null">mark_position,</if>
+            <if test="auditBy != null">audit_by,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="releaseBy != null">release_by,</if>
+            <if test="releaseTime != null">release_time,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="image != null and image != ''">#{image},</if>
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="chineseCharacter != null and chineseCharacter != ''">#{chineseCharacter},</if>
+            <if test="annotation != null and annotation != ''">#{annotation},</if>
+            <if test="pinyin != null and pinyin != ''">#{pinyin},</if>
+            <if test="fontId != null and fontId != ''">#{fontId},</if>
+            <if test="associationCode != null and associationCode != ''">#{associationCode},</if>
+            <if test="status != null">#{status},</if>
+            <if test="markImgId != null">#{markImgId},</if>
+            <if test="markPosition != null">#{markPosition},</if>
+            <if test="auditBy != null">#{auditBy},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="releaseBy != null">#{releaseBy},</if>
+            <if test="releaseTime != null">#{releaseTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCharacterPattern" parameterType="CharacterPattern">
+        update character_pattern
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="image != null">image = #{image},</if>
+            <if test="code != null">code = #{code},</if>
+            <if test="chineseCharacter != null">chinese_character = #{chineseCharacter},</if>
+            <if test="annotation != null">annotation = #{annotation},</if>
+            <if test="pinyin != null">pinyin = #{pinyin},</if>
+            <if test="fontId != null">font_id = #{fontId},</if>
+            <if test="associationCode != null">association_code = #{associationCode},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="markPosition != null">mark_position = #{markPosition},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCharacterPatternById" parameterType="Long">
+        delete
+        from character_pattern
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteCharacterPatternByIds" parameterType="String">
+        delete from character_pattern where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <delete id="deleteByImgId">
+        delete from character_pattern where mark_img_id = #{markImgId}
+    </delete>
+
+    <update id="batchUpdateStatus">
+        update character_pattern
+        set status = #{status}
+        <if test="auditBy != null">
+            , audit_by = #{auditBy}
+            , audit_time = now()
+        </if>
+        <if test="releaseBy != null">
+            , release_by = #{releaseBy}
+            , release_time = now()
+        </if>
+        where id in (${ids})
+    </update>
+</mapper>

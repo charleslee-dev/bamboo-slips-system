@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-個人信息</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/loginAndRegedit/regedit.css">
+</head>
+
+<body>
+    <div>
+        <div id="header"></div>
+        <div class="container customContainer">
+            <div class="card w-100">
+                <h4 class="card-title text-center mt-5">個人信息</h4>
+                <div class="card-body">
+                    <form action="#" class="was-validated">
+                        <div class="form-group">
+                            <label for="vipFlag">用戶类型 :</label>
+                            <label id="vipFlag"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="userName">用戶名 :</label>
+                            <label id="userName"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="realName">真實姓名：</label>
+                            <label id="realName"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="workUnit">工作單位 :</label>
+                            <label id="workUnit"></label>
+                        </div>
+                        <div class="form-group">
+                            <label>單位地址 :</label>
+                            <label id="address"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">電子郵件 :</label>
+                            <label id="email"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">手機號碼 :</label>
+                            <label id="phone"></label>
+                        </div>
+                        <div class="form-group">
+                            <label></label>
+                        </div>
+                        <div class="form-group">
+                            <label></label>
+                        </div>
+                        <div class="form-group">
+                            <label></label>
+                        </div>
+
+                        <button type="button" class="btn" style="width: 100%;height: 50px;background-color: #7F2C2C;color: white;" onclick="information()">
+                            编辑
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!--消息提示-->
+        <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+            <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true"
+                data-delay="3000">
+                <div class="toast-header">
+                    <strong class="mr-auto">溫馨提醒</strong>
+                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="toast-body" id="toastString">
+                    請輸入搜索内容
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+    <script src="../js/common/ajaxUtils.js"></script>
+    <script src="../js/page/loginAndRegedit/personal.js"></script>
+</body>
+
+</html>

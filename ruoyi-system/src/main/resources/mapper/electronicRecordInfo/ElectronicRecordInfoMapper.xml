@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ElectronicRecordInfoMapper">
+
+    <resultMap type="ElectronicRecordInfo" id="ElectronicRecordInfoResult">
+        <result property="id" column="id"/>
+        <result property="bookName" column="book_name"/>
+        <result property="seriesBookName" column="series_book_name"/>
+        <result property="isbn" column="isbn"/>
+        <result property="author" column="author"/>
+        <result property="publishingHouse" column="publishing_house"/>
+        <result property="publishingDate" column="publishing_date"/>
+        <result property="pagination" column="pagination"/>
+        <result property="generalCalledId" column="general_called_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="themeWord" column="theme_word"/>
+        <result property="classifyNumber" column="classify_number"/>
+        <result property="subjectCode" column="subject_code"/>
+        <result property="excerpt" column="excerpt"/>
+        <result property="coverImage" column="cover_image"/>
+        <result property="downloadFlag" column="download_flag"/>
+        <result property="electronicVersion" column="electronic_version"/>
+        <result property="status" column="status"/>
+        <result property="auditBy" column="audit_by"/>
+        <result property="auditTime" column="audit_time"/>
+        <result property="releaseBy" column="release_by"/>
+        <result property="releaseTime" column="release_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectElectronicRecordInfoVo">
+        select id,
+               book_name,
+               series_book_name,
+               isbn,
+               author,
+               publishing_house,
+               publishing_date,
+               pagination,
+               general_called_id,
+               category_id,
+               theme_word,
+               classify_number,
+               subject_code,
+               excerpt,
+               cover_image,
+               download_flag,
+               electronic_version,
+               status,
+               audit_by,
+               audit_time,
+               release_by,
+               release_time,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from electronic_record_info
+    </sql>
+
+    <select id="selectElectronicRecordInfoList" parameterType="ElectronicRecordInfo"
+            resultMap="ElectronicRecordInfoResult">
+        <include refid="selectElectronicRecordInfoVo"/>
+        <where>
+            <if test="bookName != null  and bookName != ''">and book_name like concat('%', #{bookName}, '%')</if>
+            <if test="seriesBookName != null  and seriesBookName != ''">and series_book_name like concat('%',
+                #{seriesBookName}, '%')
+            </if>
+            <if test="isbn != null  and isbn != ''">and isbn = #{isbn}</if>
+            <if test="author != null  and author != ''">and author = #{author}</if>
+            <if test="publishingHouse != null  and publishingHouse != ''">and publishing_house = #{publishingHouse}</if>
+            <if test="params.beginPublishingDate != null and params.beginPublishingDate != '' and params.endPublishingDate != null and params.endPublishingDate != ''">
+                and publishing_date between #{params.beginPublishingDate} and #{params.endPublishingDate}
+            </if>
+            <if test="generalCalledId != null  and generalCalledId != ''">and general_called_id = #{generalCalledId}
+            </if>
+            <if test="categoryId != null  and categoryId != ''">and category_id = #{categoryId}</if>
+            <if test="downloadFlag != null  and downloadFlag != ''">and download_flag = #{downloadFlag}</if>
+            <if test="themeWord != null  and themeWord != ''">and theme_word = #{themeWord}</if>
+            <if test="classifyNumber != null  and classifyNumber != ''">and classify_number = #{classifyNumber}</if>
+            <if test="subjectCode != null  and subjectCode != ''">and subject_code = #{subjectCode}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="statusScope != null and statusScope != ''">and status in (${statusScope})</if>
+            <if test="auditBy != null  and auditBy != ''">and audit_by like concat('%', #{auditBy}, '%')</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''">
+                and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}
+            </if>
+            <if test="releaseBy != null  and releaseBy != ''">and release_by like concat('%', #{releaseBy}, '%')</if>
+            <if test="params.beginReleaseTime != null and params.beginReleaseTime != '' and params.endReleaseTime != null and params.endReleaseTime != ''">
+                and release_time between #{params.beginReleaseTime} and #{params.endReleaseTime}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectElectronicRecordInfoById" parameterType="Long" resultMap="ElectronicRecordInfoResult">
+        <include refid="selectElectronicRecordInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertElectronicRecordInfo" parameterType="ElectronicRecordInfo">
+        insert into electronic_record_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="bookName != null and bookName != ''">book_name,</if>
+            <if test="seriesBookName != null and seriesBookName != ''">series_book_name,</if>
+            <if test="isbn != null and isbn != ''">isbn,</if>
+            <if test="author != null and author != ''">author,</if>
+            <if test="publishingHouse != null and publishingHouse != ''">publishing_house,</if>
+            <if test="publishingDate != null">publishing_date,</if>
+            <if test="pagination != null and pagination != ''">pagination,</if>
+            <if test="generalCalledId != null and generalCalledId != ''">general_called_id,</if>
+            <if test="categoryId != null and categoryId != ''">category_id,</if>
+            <if test="themeWord != null and themeWord != ''">theme_word,</if>
+            <if test="classifyNumber != null and classifyNumber != ''">classify_number,</if>
+            <if test="subjectCode != null and subjectCode != ''">subject_code,</if>
+            <if test="excerpt != null and excerpt != ''">excerpt,</if>
+            <if test="coverImage != null and coverImage != ''">cover_image,</if>
+            <if test="downloadFlag != null and downloadFlag != ''">download_flag,</if>
+            <if test="electronicVersion != null and electronicVersion != ''">electronic_version,</if>
+            <if test="status != null">status,</if>
+            <if test="auditBy != null">audit_by,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="releaseBy != null">release_by,</if>
+            <if test="releaseTime != null">release_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="bookName != null and bookName != ''">#{bookName},</if>
+            <if test="seriesBookName != null and seriesBookName != ''">#{seriesBookName},</if>
+            <if test="isbn != null and isbn != ''">#{isbn},</if>
+            <if test="author != null and author != ''">#{author},</if>
+            <if test="publishingHouse != null and publishingHouse != ''">#{publishingHouse},</if>
+            <if test="publishingDate != null">#{publishingDate},</if>
+            <if test="pagination != null and pagination != ''">#{pagination},</if>
+            <if test="generalCalledId != null and generalCalledId != ''">#{generalCalledId},</if>
+            <if test="categoryId != null and categoryId != ''">#{categoryId},</if>
+            <if test="themeWord != null and themeWord != ''">#{themeWord},</if>
+            <if test="classifyNumber != null and classifyNumber != ''">#{classifyNumber},</if>
+            <if test="subjectCode != null and subjectCode != ''">#{subjectCode},</if>
+            <if test="excerpt != null and excerpt != ''">#{excerpt},</if>
+            <if test="coverImage != null and coverImage != ''">#{coverImage},</if>
+            <if test="downloadFlag != null and downloadFlag != ''">#{downloadFlag},</if>
+            <if test="electronicVersion != null and electronicVersion != ''">#{electronicVersion},</if>
+            <if test="status != null">#{status},</if>
+            <if test="auditBy != null">#{auditBy},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="releaseBy != null">#{releaseBy},</if>
+            <if test="releaseTime != null">#{releaseTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateElectronicRecordInfo" parameterType="ElectronicRecordInfo">
+        update electronic_record_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bookName != null">book_name = #{bookName},</if>
+            <if test="seriesBookName != null">series_book_name = #{seriesBookName},</if>
+            <if test="isbn != null">isbn = #{isbn},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="publishingHouse != null">publishing_house = #{publishingHouse},</if>
+            <if test="publishingDate != null">publishing_date = #{publishingDate},</if>
+            <if test="pagination != null">pagination = #{pagination},</if>
+            <if test="generalCalledId != null">general_called_id = #{generalCalledId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="themeWord != null">theme_word = #{themeWord},</if>
+            <if test="classifyNumber != null">classify_number = #{classifyNumber},</if>
+            <if test="subjectCode != null">subject_code = #{subjectCode},</if>
+            <if test="excerpt != null">excerpt = #{excerpt},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="downloadFlag != null">download_flag = #{downloadFlag},</if>
+            <if test="electronicVersion != null">electronic_version = #{electronicVersion},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="batchUpdateStatus">
+        update electronic_record_info
+        set status = #{status}
+        <if test="auditBy != null">
+            , audit_by = #{auditBy}
+            , audit_time = now()
+        </if>
+        <if test="releaseBy != null">
+            , release_by = #{releaseBy}
+            , release_time = now()
+        </if>
+        where id in (${ids})
+    </update>
+
+    <delete id="deleteElectronicRecordInfoById" parameterType="Long">
+        delete
+        from electronic_record_info
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteElectronicRecordInfoByIds" parameterType="String">
+        delete from electronic_record_info where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

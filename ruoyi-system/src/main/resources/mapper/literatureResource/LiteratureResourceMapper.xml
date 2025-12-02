@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.LiteratureResourceMapper">
+
+    <resultMap type="LiteratureResource" id="LiteratureResourceResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="author"    column="author"    />
+        <result property="authorUnit"    column="author_unit"    />
+        <result property="source"    column="source"    />
+        <result property="publishDate"    column="publish_date"    />
+        <result property="excerpt"    column="excerpt"    />
+        <result property="keyWord"    column="key_word"    />
+        <result property="funded"    column="funded"    />
+        <result property="topic"    column="topic"    />
+        <result property="album"    column="album"    />
+        <result property="specialTopic"    column="special_topic"    />
+        <result property="pagination"    column="pagination"    />
+        <result property="pageNumber"    column="page_number"    />
+        <result property="categoryNumber"    column="category_number"    />
+        <result property="size"    column="size"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="annex"    column="annex"    />
+        <result property="additionalFields1"    column="additional_fields1"    />
+        <result property="additionalFields2"    column="additional_fields2"    />
+        <result property="additionalFields3"    column="additional_fields3"    />
+        <result property="status"    column="status"    />
+        <result property="contributeFlag"    column="contribute_flag"    />
+        <result property="contributeBy"    column="contribute_by"    />
+        <result property="auditBy"    column="audit_by"    />
+        <result property="auditTime"    column="audit_time"    />
+        <result property="releaseBy"    column="release_by"    />
+        <result property="releaseTime"    column="release_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLiteratureResourceVo">
+        select id,
+               name,
+               author,
+               author_unit,
+               source,
+               publish_date,
+               excerpt,
+               key_word,
+               funded,
+               topic,
+               album,
+               special_topic,
+               pagination,
+               page_number,
+               category_number,
+               size,
+               type_id,
+               annex,
+               additional_fields1,
+               additional_fields2,
+               additional_fields3,
+               status,
+               contribute_flag,
+               contribute_by,
+               audit_by,
+               audit_time,
+               release_by,
+               release_time,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from literature_resource
+    </sql>
+
+    <select id="selectLiteratureResourceList" parameterType="LiteratureResource" resultMap="LiteratureResourceResult">
+        <include refid="selectLiteratureResourceVo"/>
+        <where>
+            <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+            <if test="author != null  and author != ''">and author = #{author}</if>
+            <if test="authorUnit != null  and authorUnit != ''">and author_unit = #{authorUnit}</if>
+            <if test="source != null  and source != ''">and source = #{source}</if>
+            <if test="params.beginPublishDate != null and params.beginPublishDate != '' and params.endPublishDate != null and params.endPublishDate != ''">
+                and publish_date between #{params.beginPublishDate} and #{params.endPublishDate}
+            </if>
+            <if test="excerpt != null  and excerpt != ''">and excerpt = #{excerpt}</if>
+            <if test="keyWord != null  and keyWord != ''">and key_word = #{keyWord}</if>
+            <if test="funded != null  and funded != ''">and funded = #{funded}</if>
+            <if test="topic != null  and topic != ''">and topic = #{topic}</if>
+            <if test="album != null  and album != ''">and album = #{album}</if>
+            <if test="specialTopic != null  and specialTopic != ''">and special_topic = #{specialTopic}</if>
+            <if test="pagination != null  and pagination != ''">and pagination = #{pagination}</if>
+            <if test="pageNumber != null  and pageNumber != ''">and page_number = #{pageNumber}</if>
+            <if test="categoryNumber != null ">and category_number = #{categoryNumber}</if>
+            <if test="size != null  and size != ''">and size = #{size}</if>
+            <if test="typeId != null  and typeId != ''">and type_id = #{typeId}</if>
+            <if test="annex != null  and annex != ''">and annex = #{annex}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="contributeFlag != null ">and contribute_flag = #{contributeFlag}</if>
+            <if test="contributeBy != null ">and contribute_by = #{contributeBy}</if>
+            <if test="statusScope != null and statusScope != ''">and status in (${statusScope})</if>
+            <if test="auditBy != null  and auditBy != ''">and audit_by like concat('%', #{auditBy}, '%')</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''">
+                and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}
+            </if>
+            <if test="releaseBy != null  and releaseBy != ''">and release_by like concat('%', #{releaseBy}, '%')</if>
+            <if test="params.beginReleaseTime != null and params.beginReleaseTime != '' and params.endReleaseTime != null and params.endReleaseTime != ''">
+                and release_time between #{params.beginReleaseTime} and #{params.endReleaseTime}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectLiteratureResourceById" parameterType="Long" resultMap="LiteratureResourceResult">
+        <include refid="selectLiteratureResourceVo"/>
+        where id = #{id}
+    </select>
+    <select id="myContribute" resultType="com.ruoyi.system.domain.vo.LiteratureResourceMyContributeVo">
+        select id,
+               name,
+               author,
+               source,
+               topic,
+               annex,
+               type_id      typeId,
+               publish_date publishDate,
+               status,
+               create_time  createTime
+        from literature_resource
+        where contribute_by = #{contributeBy}
+        order by create_time desc
+    </select>
+
+    <insert id="insertLiteratureResource" parameterType="LiteratureResource" useGeneratedKeys="true" keyProperty="id">
+        insert into literature_resource
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="author != null and author != ''">author,</if>
+            <if test="authorUnit != null and authorUnit != ''">author_unit,</if>
+            <if test="source != null and source != ''">source,</if>
+            <if test="publishDate != null">publish_date,</if>
+            <if test="excerpt != null and excerpt != ''">excerpt,</if>
+            <if test="keyWord != null and keyWord != ''">key_word,</if>
+            <if test="funded != null">funded,</if>
+            <if test="topic != null">topic,</if>
+            <if test="album != null">album,</if>
+            <if test="specialTopic != null">special_topic,</if>
+            <if test="pagination != null">pagination,</if>
+            <if test="pageNumber != null">page_number,</if>
+            <if test="categoryNumber != null">category_number,</if>
+            <if test="size != null">size,</if>
+            <if test="typeId != null and typeId != ''">type_id,</if>
+            <if test="annex != null and annex != ''">annex,</if>
+            <if test="additionalFields1 != null">additional_fields1,</if>
+            <if test="additionalFields2 != null">additional_fields2,</if>
+            <if test="additionalFields3 != null">additional_fields3,</if>
+            <if test="status != null">status,</if>
+            <if test="contributeFlag != null ">contribute_flag,</if>
+            <if test="contributeBy != null ">contribute_by,</if>
+            <if test="auditBy != null">audit_by,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="releaseBy != null">release_by,</if>
+            <if test="releaseTime != null">release_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="author != null and author != ''">#{author},</if>
+            <if test="authorUnit != null and authorUnit != ''">#{authorUnit},</if>
+            <if test="source != null and source != ''">#{source},</if>
+            <if test="publishDate != null">#{publishDate},</if>
+            <if test="excerpt != null and excerpt != ''">#{excerpt},</if>
+            <if test="keyWord != null and keyWord != ''">#{keyWord},</if>
+            <if test="funded != null">#{funded},</if>
+            <if test="topic != null">#{topic},</if>
+            <if test="album != null">#{album},</if>
+            <if test="specialTopic != null">#{specialTopic},</if>
+            <if test="pagination != null">#{pagination},</if>
+            <if test="pageNumber != null">#{pageNumber},</if>
+            <if test="categoryNumber != null">#{categoryNumber},</if>
+            <if test="size != null">#{size},</if>
+            <if test="typeId != null and typeId != ''">#{typeId},</if>
+            <if test="annex != null and annex != ''">#{annex},</if>
+            <if test="additionalFields1 != null">#{additionalFields1},</if>
+            <if test="additionalFields2 != null">#{additionalFields2},</if>
+            <if test="additionalFields3 != null">#{additionalFields3},</if>
+            <if test="status != null">#{status},</if>
+            <if test="contributeFlag != null ">#{contributeFlag},</if>
+            <if test="contributeBy != null ">#{contributeBy},</if>
+            <if test="auditBy != null">#{auditBy},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="releaseBy != null">#{releaseBy},</if>
+            <if test="releaseTime != null">#{releaseTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateLiteratureResource" parameterType="LiteratureResource">
+        update literature_resource
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="author != null ">author = #{author},</if>
+            <if test="authorUnit != null">author_unit = #{authorUnit},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="publishDate != null">publish_date = #{publishDate},</if>
+            <if test="excerpt != null">excerpt = #{excerpt},</if>
+            <if test="keyWord != null">key_word = #{keyWord},</if>
+            <if test="funded != null">funded = #{funded},</if>
+            <if test="topic != null">topic = #{topic},</if>
+            <if test="album != null">album = #{album},</if>
+            <if test="specialTopic != null">special_topic = #{specialTopic},</if>
+            <if test="pagination != null">pagination = #{pagination},</if>
+            <if test="pageNumber != null">page_number = #{pageNumber},</if>
+            <if test="categoryNumber != null">category_number = #{categoryNumber},</if>
+            <if test="size != null">size = #{size},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="annex != null">annex = #{annex},</if>
+            <if test="additionalFields1 != null">additional_fields1 = #{additionalFields1},</if>
+            <if test="additionalFields2 != null">additional_fields2 = #{additionalFields2},</if>
+            <if test="additionalFields3 != null">additional_fields3 = #{additionalFields3},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="batchUpdateStatus">
+        update literature_resource
+        set status = #{status}
+        <if test="auditBy != null">
+            , audit_by = #{auditBy}
+            , audit_time = now()
+        </if>
+        <if test="releaseBy != null">
+            , release_by = #{releaseBy}
+            , release_time = now()
+        </if>
+        where id in (${ids})
+    </update>
+
+    <delete id="deleteLiteratureResourceById" parameterType="Long">
+        delete from literature_resource where id = #{id}
+    </delete>
+
+    <delete id="deleteLiteratureResourceByIds" parameterType="String">
+        delete from literature_resource where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

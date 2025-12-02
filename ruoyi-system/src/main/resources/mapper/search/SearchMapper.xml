@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SearchMapper">
+    <select id="infoByCode" resultType="com.ruoyi.system.domain.vo.search.BambooSlipsInfoVo">
+        select id,
+               code,
+               name,
+               note,
+               general_called_id       generalCalledId,
+               relics,
+               eastern_era             easternEraDesc,
+               western_era             westernEra,
+               type_id                 typeId,
+               form_id                 formId,
+               figure_id               figuredId,
+               material_id             materialId,
+               font_id                 fontId,
+               annotation_proofreading annotationProofreading,
+               specific_material       specificMaterial,
+               integrality,
+               length,
+               width,
+               thickness,
+               path,
+               weight,
+               longitude,
+               latitude,
+               record,
+               package_id              packageId,
+               association_code        associationCode,
+               collection_location     collectionLocation,
+               release_time            releaseTime
+        from bamboo_slips
+        where code = #{code}
+          and status = 4
+        limit 1
+    </select>
+    <select id="bambooSlips" resultType="com.ruoyi.system.domain.vo.search.BambooSlipsResVo">
+        select
+        a.id,
+        a.code,
+        a.general_called_id generalCalledId
+        from bamboo_slips a
+        left join bamboo_slips_annotation b on a.id = b.bamboo_slips_id
+        where status = 4
+        # 简号
+        <if test="code != null and code != ''">
+            <if test="codeType == 1">
+                and a.code = #{code}
+            </if>
+            <if test="codeType == 2">
+                and a.code like concat('%',#{code},'%')
+            </if>
+        </if>
+        # 品名
+        <if test="name != null and name != ''">
+            <if test="nameType == 1">
+                and a.name = #{name}
+            </if>
+            <if test="nameType == 2">
+                and a.name like concat('%',#{name},'%')
+            </if>
+        </if>
+        # 释文
+        <if test="annotation != null and annotation != ''">
+            <if test="annotationType == 1">
+                and b.annotation = #{annotation}
+            </if>
+            <if test="annotationType == 2">
+                and b.annotation like concat('%',#{annotation},'%')
+            </if>
+        </if>
+        # 通称
+        <if test="generalCalledId != null and generalCalledId != ''">
+            and a.general_called_id = #{generalCalledId}
+        </if>
+        # 遗址
+        <if test="relics != null and relics != ''">
+            <if test="relicsType == 1">
+                and a.relics = #{relics}
+            </if>
+            <if test="relicsType == 2">
+                and a.relics like concat('%',#{relics},'%')
+            </if>
+        </if>
+        # 时代-中历
+        <if test="easternEraId != null and easternEraId != ''">
+            and a.eastern_era_id = #{easternEraId}
+        </if>
+        # 时代-西历
+        <if test="westernEra != null and westernEra != ''">
+            <if test="westernEraType == 1">
+                and a.western_era = #{westernEra}
+            </if>
+            <if test="westernEraType == 2">
+                and a.western_era like concat('%',#{westernEra},'%')
+            </if>
+        </if>
+        # 类型
+        <if test="typeId != null and typeId != ''">
+            and a.type_id = #{typeId}
+        </if>
+        # 形制
+        <if test="formId != null and formId != ''">
+            and a.form_id = #{formId}
+        </if>
+        # 纹饰
+        <if test="figureId != null and figureId != ''">
+            and a.figure_id = #{figureId}
+        </if>
+        # 材质
+        <if test="materialId != null and materialId != ''">
+            and a.material_id = #{materialId}
+        </if>
+        # 字体
+        <if test="fontId != null and fontId != ''">
+            and a.font_id = #{fontId}
+        </if>
+        # 单件/合编
+        <if test="packageId != null and packageId != ''">
+            and a.package_id = #{packageId}
+        </if>
+        # 释文/校计
+        <if test="annotationProofreading != null and annotationProofreading != ''">
+            <if test="annotationProofreadingType == 1">
+                and a.annotation_proofreading = #{annotationProofreading}
+            </if>
+            <if test="annotationProofreadingType == 2">
+                and a.annotation_proofreading like concat('%',#{annotationProofreading},'%')
+            </if>
+        </if>
+        # 长
+        <if test="length != null and length != ''">
+            and a.length = #{length}
+        </if>
+        <if test="lengthScopeStart != null and lengthScopeStart != '' and lengthScopeEnd != null and lengthScopeEnd != ''">
+            and a.length between #{lengthScopeStart} and #{lengthScopeEnd}
+        </if>
+        # 宽
+        <if test="width != null and width != ''">
+            and a.width = #{width}
+        </if>
+        <if test="widthScopeStart != null and widthScopeStart != '' and widthScopeEnd != null and widthScopeEnd != ''">
+            and a.width between #{widthScopeStart} and #{widthScopeEnd}
+        </if>
+        # 厚
+        <if test="thickness != null and thickness != ''">
+            and a.thickness = #{thickness}
+        </if>
+        <if test="thicknessScopeStart != null and thicknessScopeStart != '' and thicknessScopeEnd != null and thicknessScopeEnd != ''">
+            and a.thickness between #{thicknessScopeStart} and #{thicknessScopeEnd}
+        </if>
+        # 径
+        <if test="path != null and path != ''">
+            and a.path = #{path}
+        </if>
+        <if test="pathScopeStart != null and pathScopeStart != '' and pathScopeEnd != null and pathScopeEnd != ''">
+            and a.path between #{pathScopeStart} and #{pathScopeEnd}
+        </if>
+        # 重量
+        <if test="weight != null and weight != ''">
+            and a.weight = #{weight}
+        </if>
+        <if test="weightScopeStart != null and weightScopeStart != '' and weightScopeEnd != null and weightScopeEnd != ''">
+            and a.weight between #{weightScopeStart} and #{weightScopeEnd}
+        </if>
+        # 经度
+        <if test="longitude != null and longitude != ''">
+            and a.longitude = #{longitude}
+        </if>
+        <if test="longitudeScopeStart != null and longitudeScopeStart != '' and longitudeScopeEnd != null and longitudeScopeEnd != ''">
+            and a.longitude between #{longitudeScopeStart} and #{longitudeScopeEnd}
+        </if>
+        # 纬度
+        <if test="latitude != null and latitude != ''">
+            and a.latitude = #{latitude}
+        </if>
+        <if test="latitudeScopeStart != null and latitudeScopeStart != '' and latitudeScopeEnd != null and latitudeScopeEnd != ''">
+            and a.latitude between #{latitudeScopeStart} and #{latitudeScopeEnd}
+        </if>
+        # 著录
+        <if test="record != null and record != ''">
+            <if test="recordType == 1">
+                and a.record = #{record}
+            </if>
+            <if test="recordType == 2">
+                and a.record like concat('%',#{record},'%')
+            </if>
+        </if>
+        # 关联简号
+        <if test="associationCode != null and associationCode != ''">
+            <if test="associationCodeType == 1">
+                and a.association_code = #{associationCode}
+            </if>
+            <if test="associationCodeType == 2">
+                and a.association_code like concat('%',#{associationCode},'%')
+            </if>
+        </if>
+        # 馆藏地点
+        <if test="collectionLocation != null and collectionLocation != ''">
+            <if test="collectionLocationType == 1">
+                and a.collection_location = #{collectionLocation}
+            </if>
+            <if test="collectionLocationType == 2">
+                and a.collection_location like concat('%',#{collectionLocation},'%')
+            </if>
+        </if>
+        # 发布时间
+        <if test="releaseStartTime != null and releaseStartTime != '' and releaseEndTime != null and releaseEndTime != ''">
+            and a.release_time between #{releaseStartTime} and #{releaseEndTime}
+        </if>
+        group by a.id
+#         order by ExtractNumber(code)
+        order by a.id
+    </select>
+    <select id="info" resultType="com.ruoyi.system.domain.vo.search.BambooSlipsInfoVo">
+        select id,
+               code,
+               name,
+               note,
+               general_called_id       generalCalledId,
+               relics,
+               eastern_era             easternEraDesc,
+               western_era             westernEra,
+               type_id                 typeId,
+               form_id                 formId,
+               figure_id               figuredId,
+               material_id             materialId,
+               font_id                 fontId,
+               annotation_proofreading annotationProofreading,
+               specific_material       specificMaterial,
+               integrality,
+               length,
+               width,
+               thickness,
+               path,
+               weight,
+               longitude,
+               latitude,
+               record,
+               package_id              packageId,
+               association_code        associationCode,
+               collection_location     collectionLocation,
+               release_time            releaseTime
+        from bamboo_slips
+        where id = #{id}
+          and status = 4
+    </select>
+    <select id="getBambooSlipsUrls" resultType="com.ruoyi.system.domain.vo.search.BambooSlipsImageVo">
+        select id,
+               name,
+               url
+        from bamboo_slips_image
+        where bamboo_slips_id = #{id}
+        order by FIELD(type, 2, type)
+    </select>
+    <select id="getFaceImgUrl" resultType="java.lang.String">
+        select url
+        from bamboo_slips_image
+        where bamboo_slips_id = #{id}
+          and direction = 1
+        order by FIELD(type,2,type)
+        limit 1
+    </select>
+    <select id="characterPattern" resultType="com.ruoyi.system.domain.vo.search.CharacterPatternResVo">
+        select
+        a.id,
+        a.image,
+        a.code,
+        a.association_code associationCode,
+        a.chinese_character chineseCharacter,
+        a.annotation
+        from character_pattern a
+        left join bamboo_slips_image b on a.mark_img_id = b.id
+        left join bamboo_slips c on b.bamboo_slips_id = c.id
+        where a.status = 4
+        # 编号
+        <if test="code != null and code != ''">
+            <if test="codeType == 1">
+                and a.code = #{code}
+            </if>
+            <if test="codeType == 2">
+                and a.code like concat('%',#{code},'%')
+            </if>
+        </if>
+        # 汉字
+        <if test="chineseCharacter != null and chineseCharacter != ''">
+            and a.chinese_character = #{chineseCharacter}
+        </if>
+        # 释文
+        <if test="annotation != null and annotation != ''">
+            <if test="annotationType == 1">
+                and a.annotation = #{annotation}
+            </if>
+            <if test="annotationType == 2">
+                and a.annotation like concat('%',#{annotation},'%')
+            </if>
+        </if>
+        # 拼音
+        <if test="pinyin != null and pinyin != ''">
+            <if test="pinyinType == 1">
+                and a.pinyin = #{pinyin}
+            </if>
+            <if test="pinyinType == 2">
+                and a.pinyin like concat('%',#{pinyin},'%')
+            </if>
+        </if>
+        # 字体
+        <if test="fontId != null and fontId != ''">
+            and a.font_id = #{fontId}
+        </if>
+        # 关联简号
+        <if test="associationCode != null and associationCode != ''">
+            <if test="associationCodeType == 1">
+                and a.association_code = #{associationCode}
+            </if>
+            <if test="associationCodeType == 2">
+                and a.association_code like concat('%',#{associationCode},'%')
+            </if>
+        </if>
+        # 通称
+        <if test="bambooGeneralCalled != null and bambooGeneralCalled != ''">
+            and c.general_called_id = #{bambooGeneralCalled}
+        </if>
+        # 发布时间
+        <if test="releaseStartTime != null and releaseStartTime != '' and releaseEndTime != null and releaseEndTime != ''">
+            and a.release_time between #{releaseStartTime} and #{releaseEndTime}
+        </if>
+    </select>
+    <select id="characterPatternInfo" resultType="com.ruoyi.system.domain.vo.search.CharacterPatternInfoVo">
+        select a.image,
+               a.code,
+               a.chinese_character chineseCharacter,
+               a.annotation,
+               a.pinyin,
+               a.font_id           fontId,
+               a.association_code  associationCode,
+               a.release_time      releaseTime,
+               c.general_called_id generalCalledId
+        from character_pattern a
+                 left join bamboo_slips_image b on a.mark_img_id = b.id
+                 left join bamboo_slips c on b.bamboo_slips_id = c.id
+        where a.id = #{id}
+          and a.status = 4
+    </select>
+    <select id="electronicRecordInfoQuery"
+            resultType="com.ruoyi.system.domain.vo.search.ElectronicRecordInfoResVo">
+        select
+        id,
+        book_name bookName,
+        series_book_name seriesBookName,
+        isbn,
+        author,
+        cover_image coverImage,
+        excerpt,
+        download_flag downloadFlag,
+        publishing_date publishingDate,
+        publishing_house publishingHouse
+        from electronic_record_info
+        where status = 4
+        # 书名
+        <if test="bookName != null and bookName != ''">
+            <if test="bookNameType == 1">
+                and book_name = #{bookName}
+            </if>
+            <if test="bookNameType == 2">
+                and book_name like concat('%',#{bookName},'%')
+            </if>
+        </if>
+        # 丛书名
+        <if test="seriesBookName != null and seriesBookName != ''">
+            <if test="seriesBookNameType == 1">
+                and series_book_name = #{seriesBookName}
+            </if>
+            <if test="seriesBookNameType == 2">
+                and series_book_name like concat('%',#{seriesBookName},'%')
+            </if>
+        </if>
+        # isbn
+        <if test="isbn != null and isbn != ''">
+            <if test="isbnType == 1">
+                and isbn = #{isbn}
+            </if>
+            <if test="isbnType == 2">
+                and isbn like concat('%',#{isbn},'%')
+            </if>
+        </if>
+        # 作者
+        <if test="author != null and author != ''">
+            <if test="authorType == 1">
+                and author = #{author}
+            </if>
+            <if test="authorType == 2">
+                and author like concat('%',#{author},'%')
+            </if>
+        </if>
+        # 出版社
+        <if test="publishingHouse != null and publishingHouse != ''">
+            <if test="publishingHouseType == 1">
+                and publishing_house = #{publishingHouse}
+            </if>
+            <if test="publishingHouseType == 2">
+                and publishing_house like concat('%',#{publishingHouse},'%')
+            </if>
+        </if>
+        # 出版时间
+        <if test="publishingDateStart != null and publishingDateStart != '' and publishingDateEnd != null and publishingDateEnd != ''">
+            and publishing_date between #{publishingDateStart} and #{publishingDateEnd}
+        </if>
+        # 页码
+        <if test="pagination != null and pagination != ''">
+            and pagination = #{pagination}
+        </if>
+        <if test="paginationScopeStart != null and paginationScopeStart != '' and paginationScopeEnd != null and paginationScopeEnd != ''">
+            and pagination between #{paginationScopeStart} and #{paginationScopeEnd}
+        </if>
+        # 简牍通称
+        <if test="generalCalledId != null and generalCalledId != ''">
+            and general_called_id = #{generalCalledId}
+        </if>
+        # 分类
+        <if test="categoryId != null and categoryId != ''">
+            and category_id = #{categoryId}
+        </if>
+        # 主题词
+        <if test="themeWord != null and themeWord != ''">
+            <if test="themeWordType == 1">
+                and theme_word = #{themeWord}
+            </if>
+            <if test="themeWordType == 2">
+                and theme_word like concat('%',#{themeWord},'%')
+            </if>
+        </if>
+        # 中图分类号
+        <if test="classifyNumber != null and classifyNumber != ''">
+            <if test="classifyNumberType == 1">
+                and classify_number = #{classifyNumber}
+            </if>
+            <if test="classifyNumberType == 2">
+                and classify_number like concat('%',#{classifyNumber},'%')
+            </if>
+        </if>
+        # 学科编号
+        <if test="subjectCode != null and subjectCode != ''">
+            <if test="subjectCodeType == 1">
+                and subject_code = #{subjectCode}
+            </if>
+            <if test="subjectCodeType == 2">
+                and subject_code like concat('%',#{subjectCode},'%')
+            </if>
+        </if>
+        # 摘要
+        <if test="excerpt != null and excerpt != ''">
+            <if test="excerptType == 1">
+                and excerpt = #{excerpt}
+            </if>
+            <if test="excerptType == 2">
+                and excerpt like concat('%',#{excerpt},'%')
+            </if>
+        </if>
+        # 发布时间
+        <if test="releaseStartTime != null and releaseStartTime != '' and releaseEndTime != null and releaseEndTime != ''">
+            and release_time between #{releaseStartTime} and #{releaseEndTime}
+        </if>
+    </select>
+    <select id="electronicRecordInfo"
+            resultType="com.ruoyi.system.domain.vo.search.ElectronicRecordInfoInfoVo">
+        select id,
+               book_name          bookName,
+               series_book_name   seriesBookName,
+               isbn,
+               author,
+               publishing_house   publishingHouse,
+               publishing_date    publishingDate,
+               pagination,
+               general_called_id  generalCalledId,
+               category_id        categoryId,
+               theme_word         themeWord,
+               classify_number    classifyNumber,
+               subject_code       subjectCode,
+               excerpt,
+               cover_image        coverImage,
+               download_flag      downloadFlag,
+               electronic_version electronicVersion,
+               release_time       releaseTime
+        from electronic_record_info
+        where id = #{id}
+          and status = 4
+    </select>
+    <select id="literatureResourceQuery"
+            resultType="com.ruoyi.system.domain.vo.search.LiteratureResourceResVo">
+        select
+        id,
+        name,
+        author,
+        source,
+        topic,
+        annex,
+        type_id typeId,
+        publish_date publishDate
+        from literature_resource
+        where status = 4
+        <if test="name != null and name != ''">
+            <if test="nameType == 1">
+                and name = #{name}
+            </if>
+            <if test="nameType == 2">
+                and name like concat('%',#{name},'%')
+            </if>
+        </if>
+        <if test="author != null and author != ''">
+            <if test="authorType == 1">
+                and author = #{name}
+            </if>
+            <if test="authorType == 2">
+                and author like concat('%',#{author},'%')
+            </if>
+        </if>
+        <if test="authorUnit != null and authorUnit != ''">
+            <if test="authorUnitType == 1">
+                and author_unit = #{authorUnit}
+            </if>
+            <if test="authorUnitType == 2">
+                and author_unit like concat('%',#{authorUnit},'%')
+            </if>
+        </if>
+        <if test="source != null and source != ''">
+            <if test="sourceType == 1">
+                and source = #{source}
+            </if>
+            <if test="sourceType == 2">
+                and source like concat('%',#{source},'%')
+            </if>
+        </if>
+        <if test="publishDateStart != null and publishDateStart != '' and publishDateEnd != null and publishDateEnd != ''">
+            and publish_date between #{publishDateStart} and #{publishDateEnd}
+        </if>
+        <if test="excerpt != null and excerpt != ''">
+            <if test="excerptType == 1">
+                and excerpt = #{source}
+            </if>
+            <if test="excerptType == 2">
+                and excerpt like concat('%',#{excerpt},'%')
+            </if>
+        </if>
+        <if test="keyWord != null and keyWord != ''">
+            <if test="keyWordType == 1">
+                and key_word = #{source}
+            </if>
+            <if test="keyWordType == 2">
+                and key_word like concat('%',#{keyWord},'%')
+            </if>
+        </if>
+        <if test="funded != null and funded != ''">
+            <if test="fundedType == 1">
+                and funded = #{source}
+            </if>
+            <if test="fundedType == 2">
+                and funded like concat('%',#{funded},'%')
+            </if>
+        </if>
+        <if test="topic != null and topic != ''">
+            <if test="topicType == 1">
+                and topic = #{topic}
+            </if>
+            <if test="topicType == 2">
+                and topic like concat('%',#{topic},'%')
+            </if>
+        </if>
+        <if test="album != null and album != ''">
+            <if test="albumType == 1">
+                and album = #{album}
+            </if>
+            <if test="albumType == 2">
+                and album like concat('%',#{album},'%')
+            </if>
+        </if>
+        <if test="specialTopic != null and specialTopic != ''">
+            <if test="specialTopicType == 1">
+                and special_topic = #{specialTopic}
+            </if>
+            <if test="specialTopicType == 2">
+                and special_topic like concat('%',#{specialTopic},'%')
+            </if>
+        </if>
+        <if test="pagination != null and pagination != ''">
+            and pagination = #{pagination}
+        </if>
+        <if test="paginationScopeStart != null and paginationScopeStart != '' and paginationScopeEnd != null and paginationScopeEnd != ''">
+            and pagination between #{paginationScopeStart} and #{paginationScopeEnd}
+        </if>
+        <if test="pageNumber != null and pageNumber != ''">
+            and page_number = #{pageNumber}
+        </if>
+        <if test="pageNumberScopeStart != null and pageNumberScopeStart != '' and pageNumberScopeEnd != null and pageNumberScopeEnd != ''">
+            and page_number between #{pageNumberScopeStart} and #{pageNumberScopeEnd}
+        </if>
+        <if test="categoryNumber != null and categoryNumber != ''">
+            <if test="specialTopicType == 1">
+                and category_number = #{categoryNumber}
+            </if>
+            <if test="specialTopicType == 2">
+                and category_number like concat('%',#{categoryNumber},'%')
+            </if>
+        </if>
+        <if test="typeId != null and typeId != ''">
+            and type_id = #{typeId}
+        </if>
+        <if test="releaseStartTime != null and releaseStartTime != '' and releaseEndTime != null and releaseEndTime != ''">
+            and release_time between #{releaseStartTime} and #{releaseEndTime}
+        </if>
+    </select>
+    <select id="literatureResourceInfo"
+            resultType="com.ruoyi.system.domain.vo.search.LiteratureResourceInfoVo">
+        select name,
+               author,
+               author_unit        authorUnit,
+               source,
+               publish_date       publishDate,
+               excerpt,
+               key_word           keyWord,
+               funded,
+               topic,
+               album,
+               special_topic      specialTopic,
+               pagination,
+               page_number        pageNumber,
+               category_number    categoryNumber,
+               size,
+               type_id            typeId,
+               annex,
+               additional_fields1 additionalFields1,
+               additional_fields2 additionalFields2,
+               additional_fields3 additionalFields3,
+               release_time       releaseTime
+        from literature_resource
+        where id = #{id}
+          and status = 4
+    </select>
+    <select id="expertInfoQuery" resultType="com.ruoyi.system.domain.vo.search.ExpertInfoResVo">
+        select
+        id,
+        name,
+        sex,
+        photo,
+        personal_profile personalProfile,
+        awards_and_honor awardsAndHonor,
+        organization,
+        research_direction researchDirection
+        from expert_info
+        where status = 4
+        <if test="name != null and name != ''">
+            <if test="nameType == 1">
+                and name = #{name}
+            </if>
+            <if test="nameType == 2">
+                and name like concat('%',#{name},'%')
+            </if>
+        </if>
+        <if test="sex != null and sex != ''">
+            and sex = #{sex}
+        </if>
+        <if test="birthdayStart != null and birthdayStart != '' and birthdayEnd != null and birthdayEnd != ''">
+            and birthday between #{birthdayStart} and #{birthdayEnd}
+        </if>
+        <if test="organization != null and organization != ''">
+            <if test="organizationType == 1">
+                and organization = #{organization}
+            </if>
+            <if test="organizationType == 2">
+                and organization like concat('%',#{organization},'%')
+            </if>
+        </if>
+        <if test="researchDirection != null and researchDirection != ''">
+            <if test="researchDirectionType == 1">
+                and research_direction = #{researchDirection}
+            </if>
+            <if test="researchDirectionType == 2">
+                and research_direction like concat('%',#{researchDirection},'%')
+            </if>
+        </if>
+        <if test="personalProfile != null and personalProfile != ''">
+            <if test="personalProfileType == 1">
+                and personal_profile = #{personalProfile}
+            </if>
+            <if test="personalProfileType == 2">
+                and personal_profile like concat('%',#{personalProfile},'%')
+            </if>
+        </if>
+        <if test="mainResults != null and mainResults != ''">
+            <if test="mainResultsType == 1">
+                and main_results = #{mainResults}
+            </if>
+            <if test="mainResultsType == 2">
+                and main_results like concat('%',#{mainResults},'%')
+            </if>
+        </if>
+        <if test="awardsAndHonor != null and awardsAndHonor != ''">
+            <if test="awardsAndHonorType == 1">
+                and awards_and_honor = #{awardsAndHonor}
+            </if>
+            <if test="awardsAndHonorType == 2">
+                and awards_and_honor like concat('%',#{awardsAndHonor},'%')
+            </if>
+        </if>
+        <if test="representativeThesis != null and representativeThesis != ''">
+            <if test="representativeThesisType == 1">
+                and representative_thesis = #{representativeThesis}
+            </if>
+            <if test="representativeThesisType == 2">
+                and representative_thesis like concat('%',#{representativeThesis},'%')
+            </if>
+        </if>
+        <if test="monograph != null and monograph != ''">
+            <if test="monographType == 1">
+                and monograph = #{monograph}
+            </if>
+            <if test="monographType == 2">
+                and monograph like concat('%',#{monograph},'%')
+            </if>
+        </if>
+        <if test="patent != null and patent != ''">
+            <if test="patentType == 1">
+                and patent = #{patent}
+            </if>
+            <if test="patentType == 2">
+                and patent like concat('%',#{patent},'%')
+            </if>
+        </if>
+        <if test="releaseStartTime != null and releaseStartTime != '' and releaseEndTime != null and releaseEndTime != ''">
+            and release_time between #{releaseStartTime} and #{releaseEndTime}
+        </if>
+        order by field(organization, '甘肃简牍博物馆', '西北师范大学', organization)
+    </select>
+    <select id="expertInfo" resultType="com.ruoyi.system.domain.vo.search.ExpertInfoInfoVo">
+        select id,
+               name,
+               sex,
+               birthday,
+               photo,
+               organization,
+               research_direction    researchDirection,
+               personal_profile      personalProfile,
+               main_results          mainResults,
+               awards_and_honor      awardsAndHonor,
+               representative_thesis representativeThesis,
+               monograph,
+               patent,
+               release_time          releaseTime
+        from expert_info
+        where id = #{id}
+          and status = 4
+    </select>
+    <select id="getAnnotations" resultType="com.ruoyi.system.domain.vo.search.BambooSlipsAnnotationVo">
+        select title,
+               annotation
+        from bamboo_slips_annotation
+        where bamboo_slips_id = #{id}
+    </select>
+    <select id="bambooSlipsImageMark" resultType="com.ruoyi.system.domain.vo.search.CharacterPatternInfoVo">
+        select code,
+               chinese_character chineseCharacter,
+               annotation,
+               mark_position     markPosition
+        from character_pattern
+        where mark_img_id = #{imgId}
+    </select>
+    <select id="questionList" resultType="com.ruoyi.system.domain.vo.search.QuestionListVo">
+        select a.id,
+        a.end_user_id endUserId,
+        a.type,
+        a.description,
+        a.result,
+        a.submit_time submitTime,
+        a.real_time realTime,
+        b.user_name realUserName,
+        a.status
+        from sys_user_question a
+        left join sys_user b on a.real_user = b.user_id
+        where
+            a.end_user_id = #{endUserId}
+            <if test="type != null  and type != ''">and a.type = #{type}</if>
+            <if test="status != null  and status != ''">and a.status = #{status}</if>
+        order by a.submit_time desc
+    </select>
+</mapper>

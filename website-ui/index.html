@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-首页</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
+    <script src="js/JQuery/jquery-3.7.0.js"></script>
+    <script src="js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" media="" href="css/page/index/index.css">
+    <style>
+        .ai-assistant-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .ai-assistant-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="my-2 my-lg-0" id="userInfo">
+            <a class="text-dark" onclick="personInfo()" id="username"
+                style="text-decoration: none; color: #fff; cursor: pointer;">登錄</a>
+            <a class="text-logout" onclick="exitLogin()"
+                style="text-decoration: none; color: #fff; cursor: pointer;">退出登錄</a>
+        </div>
+        <!--头部导航栏-->
+        <div class="container">
+            <!--搜索栏-->
+
+            <div id="searchLab" class="d-flex justify-content-end align-items-center flex-column">
+                <div class="row w-100">
+                    <div class="col-sm-12 col-md-12 col-lg-5">
+                        <div class="h-100 w-100 nav-img">
+                            <img src="images/index/logo2.png" alt="數字簡牘">
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-5 boxBorder">
+                        <div>
+                            <div class="nav-text d-flex justify-content-center align-items-center flex-column h-100">
+                                <div>
+                                    簡牘學術資源數據共享平台
+                                </div>
+                                <div>
+                                    甘肅省屬高校國家一流學科（簡牘學）突破工程
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row w-100">
+                    <div class="col-sm-12 col-md-10 offset-md-1">
+                        <div id="searchSelect" class="d-flex justify-content-center align-items-center mt-3">
+                            <div class="input-group h-100" style="margin-left: 2%;">
+                                <div class="input-group-prepend">
+                                    <select id="selectMode" onchange="selectModeChange()">
+                                        <option value="1">實物庫</option>
+                                        <option value="2">釋文庫</option>
+                                        <option value="3">字形庫</option>
+                                        <option value="4">著錄庫</option>
+                                        <option value="5">文獻庫</option>
+                                        <option value="6">專家庫</option>
+                                    </select>
+                                </div>
+                                <input id="searchInput" type="text" class="form-control" placeholder="請輸入要查詢內容">
+                                <div class="input-group-append">
+                                    <a href="#" style="background-image: url('images/index/searchButton.png');
+                                           background-repeat: no-repeat;
+                                           background-position: center;
+                                           width: 22px;
+                                           margin-right: 2vw" onclick="searchInfo()">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row w-100">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="searchHistory" class="d-flex justify-content-center align-items-center flex-wrap">
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(1)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                實物庫
+                            </a>
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(2)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                釋文庫
+                            </a>
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(3)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                字形庫
+                            </a>
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(4)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                著錄庫
+                            </a>
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(5)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                文獻庫
+                            </a>
+                            <a class="d-inline-flex vertical-center text-dark" style="cursor: pointer;"
+                                onclick="jumpPage(6)">
+                                <img src="images/index/circle-no-checked.png" class="searchHistoryItem" alt="">
+                                </img>
+                                專家庫
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--简牍地图-->
+
+        </div>
+
+        <div>
+            <div class="row" style="width: 100%;">
+                <div class="d-none d-xl-block col-12 col-sm-12 col-md-12 col-lg-10 col-xl-10">
+                    <div id="mapBody">
+                        <div class="item">
+                            <div class="itemTogether"></div>
+                            <div class="hidden-items">
+                                <div class="hidden-item-first" style="position: relative;top: 80px;right: 58px">
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: 180px;right: 95px;cursor: pointer;"
+                                    onclick="Homepage(6)">
+                                    <div class='text-align-admin d-lg-flex align-items-center'>《馬圈灣漢簡》</div>
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: 190px;right: 95px;cursor: pointer;"
+                                    onclick="Homepage(7)">
+                                    <div class='text-align-admin'>《懸泉漢簡》</div>
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: 180px;right: 95px;cursor: pointer;"
+                                    onclick="Homepage(5)">
+                                    <div class='text-align-admin'>《敦煌漢簡》</div>
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: 190px;right: 95px;cursor: pointer;"
+                                    onclick="Homepage(10)">
+                                    <div class='text-align-admin'>《玉門關漢簡》</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="itemTogether"></div>
+                            <div class="hidden-items">
+                                <div class="hidden-item-first"
+                                    style="position: relative;top: -30px;right: 58px;background-image: url('images/index/jiayuguan.png')">
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: -50px;right: 50px;cursor: pointer;"
+                                    onclick="Homepage(1)">
+                                    <div class='text-align-admin d-lg-flex align-items-center'>《居延漢簡》</div>
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: -60px;right: 50px;cursor: pointer;"
+                                    onclick="Homepage(2)">
+                                    <div class='text-align-admin'>《居延新簡》</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="itemTogether"></div>
+                            <div class="hidden-items">
+                                <div class="hidden-item-first"
+                                    style="position: relative;top: 80px;right: 58px;background-image: url('images/index/jiuquan.png')">
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: 125px;right: 50px;cursor: pointer;"
+                                    onclick="Homepage(4)">
+                                    <div class='text-align-admin d-lg-flex align-items-center'>《地灣漢簡》</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="itemTogether"></div>
+                            <div class="hidden-items">
+                                <div class="hidden-item-first"
+                                    style="position: relative;top: -28px;right: 56px;background-image: url('images/index/liangzhoou.png')">
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: -55px;right: 50px;cursor: pointer;"
+                                    onclick="Homepage(9)">
+                                    <div class='text-align-admin d-lg-flex align-items-center'>《武威漢簡》</div>
+                                </div>
+                                <div class="hidden-item"
+                                    style="position: relative;top: -80px;right: 50px;cursor: pointer;"
+                                    onclick="Homepage(3)">
+                                    <div class='text-align-admin d-lg-flex align-items-center'>《額濟納漢簡》</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="col-sm-12 col-md-12 col-lg-5 disclaimers">
+                <!-- 模态框 -->
+                <div class="modal fade" id="myModal">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <!-- 模态框头部 -->
+                            <div class="modal-header">
+                                <h6 class="modal-title">免責聲明</h6>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+
+                            <!-- 模态框主体 -->
+                            <div
+                                style="font-size: 14px; margin:10px 20px 20px 20px;line-height: 25px;text-indent: 30px;padding: 10px;letter-spacing: 1.2px;text-align: justify;">
+                                本站是甘肅省屬高校國家壹流學科"簡牘學"突破工程非營利性站點，由西北師範大學計算機科學與工程學院、
+                                西北師範大學歷史文化學院、西北師範大學簡牘研究院合作建設，以方便簡牘學者研究服務為主，
+                                僅供簡牘學術研究和學習。 內容由數據庫建設單位、作者、熱心網友等襄助提供和網上收集，
+                                不保留版權。若侵犯了您的權益，來信即刪。<br />
+                                免责申明联系邮箱：zhangq@nwnu.edu.cn <br /> 联系电话：18909318809
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-sm justify-content-center" style="font-size: 14px;padding: 0px 0px 0px 0px">
+            <ul class="navbar-nav">
+                <li class="nav-item" style="color: #9A9070;">
+                    网站总预览数：<span id="preview"></span>
+                </li>
+            </ul>
+        </nav>
+        <nav class="navbar navbar-expand-sm justify-content-center"
+            style="font-size: 14px;padding: 0px;text-align: center">
+            <ul class="navbar-nav">
+                <li class="nav-item ml-3" style="color: #9A9070;">
+                    首席专家：张德芳 参建单位：上海中西书局、甘肃文化出版社
+                </li>
+            </ul>
+        </nav>
+        <nav class="navbar navbar-expand-sm justify-content-center"
+            style="font-size: 14px;padding: 2px 0px 0px 0px;text-align: center">
+            <ul class="navbar-nav">
+                <li class="nav-item" style="color: #9A9070;">
+                    版权所有©西北师范大学 技术支持：甘肃省简牍智能计算与数字人文工程研究中心
+                    <!--<a type="button" data-toggle="modal" data-target="#myModal" class="disclaimersA"
+                       style="margin-left: 15px;color:#000;">
+                        免責聲明
+                    </a> -->
+                    <a type="button" href="https://jiandu.nwnu.edu.cn/article/223.html" class="disclaimersA"
+                        target="_blank" style="margin-left: 15px;color:#000;">
+                        使用聲明
+                    </a>
+                    <a type="button" class="disclaimersA" href="html/question.html"
+                        style="margin-left: 15px;color:#000;">
+                        問題反饋
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+
+        <!--消息提示-->
+        <div class="position-fixed" style="width: 15vw;top: 30px;right: 30px;">
+            <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true"
+                data-delay="3000">
+                <div class="toast-header">
+                    <strong class="mr-auto">溫馨提醒</strong>
+                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="toast-body" id="toastString">
+                    請輸入搜索内容
+                </div>
+            </div>
+        </div>
+        <!--    <div id="footer"></div>-->
+    </div>
+    <a href="http://124.152.131.117:9000/chat/mxrR3xUJY4sDSN34" target="_blank">
+        <img src="images/index/ai.png" alt="AI助手" class="ai-assistant-icon">
+    </a>
+    <script src="js/common/ajaxUtils.js"></script>
+    <script src="js/page/index/index.js"></script>
+</body>
+
+</html>

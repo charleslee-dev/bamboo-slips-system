@@ -1,0 +1,558 @@
+<template>
+  <div class="app-container">
+    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="題名" prop="name">
+        <el-input
+          v-model="queryParams.name"
+          placeholder="請輸入題名"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="作者" prop="author">
+        <el-input
+          v-model="queryParams.author"
+          placeholder="請輸入作者"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="作者單位" prop="authorUnit">
+        <el-input
+          v-model="queryParams.authorUnit"
+          placeholder="請輸入作者單位"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="來源" prop="source">
+        <el-input
+          v-model="queryParams.source"
+          placeholder="請輸入來源"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="發表時間">
+        <el-date-picker
+          v-model="daterangePublishDate"
+          style="width: 240px"
+          value-format="yyyy-MM-dd"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item label="摘要" prop="excerpt">
+        <el-input
+          v-model="queryParams.excerpt"
+          placeholder="請輸入摘要"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="關鍵詞" prop="keyWord">
+        <el-input
+          v-model="queryParams.keyWord"
+          placeholder="請輸入關鍵詞"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="基金資助" prop="funded">
+        <el-input
+          v-model="queryParams.funded"
+          placeholder="請輸入基金資助"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="主題" prop="topic">
+        <el-input
+          v-model="queryParams.topic"
+          placeholder="請輸入主題"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="專輯" prop="album">
+        <el-input
+          v-model="queryParams.album"
+          placeholder="請輸入專輯"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="專題" prop="specialTopic">
+        <el-input
+          v-model="queryParams.specialTopic"
+          placeholder="請輸入專題"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="頁碼" prop="pagination">
+        <el-input
+          v-model="queryParams.pagination"
+          placeholder="請輸入頁碼"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="頁數" prop="pageSize">
+        <el-input
+          v-model="queryParams.pageSize"
+          placeholder="請輸入頁數"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="分類號" prop="categoryNumber">
+        <el-input
+          v-model="queryParams.categoryNumber"
+          placeholder="請輸入分類號"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="大小" prop="size">
+        <el-input
+          v-model="queryParams.size"
+          placeholder="請輸入大小"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="文獻類別" prop="typeId">
+        <el-select v-model="queryParams.typeId" placeholder="請選擇文獻類別" clearable>
+          <el-option
+            v-for="dict in dict.type.literature_resource_type"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="狀態" prop="status">
+        <el-select v-model="queryParams.status" placeholder="請選擇狀態" clearable>
+          <el-option
+            v-for="dict in dict.type.sys_audit_status"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="狀態" prop="status">
+        <el-select v-model="queryParams.status" placeholder="請選擇狀態" clearable>
+          <el-option
+            v-for="s in statusOptions"
+            :key="s.status"
+            :label="s.label"
+            :value="s.status"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="發布人" prop="releaseBy">
+        <el-input
+          v-model="queryParams.releaseBy"
+          placeholder="請輸入發布人"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="發布時間">
+        <el-date-picker
+          v-model="daterangeReleaseTime"
+          style="width: 240px"
+          value-format="yyyy-MM-dd"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+      </el-form-item>
+    </el-form>
+
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button
+          type="primary"
+          plain
+          icon="el-icon-check"
+          size="mini"
+          @click="handleBatchPublish"
+          :disabled="multiple"
+          v-hasPermi="['literatureResource:literatureResource:batchRelease']"
+        >批量發佈
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="danger"
+          plain
+          icon="el-icon-close"
+          size="mini"
+          @click="handleBatchCancelPublish"
+          :disabled="multiple"
+          v-hasPermi="['literatureResource:literatureResource:batchCancelRelease']"
+        >批量取消發佈
+        </el-button>
+      </el-col>
+      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
+    </el-row>
+
+    <el-table v-loading="loading" :data="literatureResourceList" @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" align="center"/>
+      <el-table-column label="題名" align="center" prop="name" width="180" fixed="left" sortable/>
+      <el-table-column label="作者" align="center" prop="author" width="180" sortable/>
+      <el-table-column label="作者單位" align="center" prop="authorUnit" width="240" sortable/>
+      <el-table-column label="來源" align="center" prop="source" width="180" sortable/>
+      <el-table-column label="發表時間" align="center" prop="publishDate" width="180" sortable>
+        <template slot-scope="scope">
+          <span>{{ parseTime(scope.row.publishDate, '{y}-{m}-{d}') }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="關鍵詞" align="center" prop="keyWord" width="240" sortable/>
+      <el-table-column label="基金資助" align="center" prop="funded" width="380" sortable/>
+      <el-table-column label="主題" align="center" prop="topic" width="200" sortable/>
+      <el-table-column label="專輯" align="center" prop="album" width="240" sortable/>
+      <el-table-column label="專題" align="center" prop="specialTopic" width="120" sortable/>
+      <el-table-column label="頁碼" align="center" prop="pagination" width="120" sortable/>
+      <el-table-column label="頁數" align="center" prop="pageSize" width="120" sortable/>
+      <el-table-column label="分類號" align="center" prop="categoryNumber" width="120" sortable/>
+      <el-table-column label="大小" align="center" prop="size" width="120" sortable/>
+      <el-table-column label="文獻類別" align="center" prop="typeId" width="120" sortable>
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.literature_resource_type" :value="scope.row.typeId"/>
+        </template>
+      </el-table-column>
+      <el-table-column label="附件" align="center" prop="annex" width="150">
+        <template slot-scope="scope">
+          <el-tooltip class="item" effect="dark" :content="scope.row.annex" placement="top">
+            <el-link type="primary" :href="filePrefix + scope.row.annex" target="_blank">點擊下載附件</el-link>
+          </el-tooltip>
+        </template>
+      </el-table-column>
+      <el-table-column label="是否投稿" align="center" prop="annex" width="150">
+        <template slot-scope="scope">
+          {{scope.row.contributeFlag === '0' ? '否':'是'}}
+        </template>
+      </el-table-column>
+      <el-table-column label="投稿人" align="center" prop="contributeByName" width="120" />
+      <!--      <el-table-column label="審核人" align="center" prop="auditBy" width="120" sortable/>-->
+      <!--      <el-table-column label="審核時間" align="center" prop="auditTime" width="180" sortable>-->
+      <!--        <template slot-scope="scope">-->
+      <!--          <span>{{ parseTime(scope.row.auditTime, '{y}-{m}-{d}') }}</span>-->
+      <!--        </template>-->
+      <!--      </el-table-column>-->
+      <!--      <el-table-column label="發布人" align="center" prop="releaseBy" width="120" sortable/>-->
+      <!--      <el-table-column label="發布時間" align="center" prop="releaseTime" width="180" sortable>-->
+      <!--        <template slot-scope="scope">-->
+      <!--          <span>{{ parseTime(scope.row.releaseTime, '{y}-{m}-{d}') }}</span>-->
+      <!--        </template>-->
+      <!--      </el-table-column>-->
+      <el-table-column label="狀態" align="center" prop="status" fixed="right" sortable>
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.sys_audit_status" :value="scope.row.status"/>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" align="center" class-name="small-padding" fixed="right" width="180px">
+        <template slot-scope="scope">
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-check"
+            @click="handlePublish(scope.row.id)"
+            v-if="scope.row.status === 3"
+            v-hasPermi="['electronicRecordInfo:electronicRecordInfo:release']"
+          >發布
+          </el-button>
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-close"
+            @click="handleCancelPublish(scope.row.id)"
+            v-if="scope.row.status === 4"
+            v-hasPermi="['electronicRecordInfo:electronicRecordInfo:releaseCancel']"
+          >取消發布
+          </el-button>
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-info"
+            @click="handleInfo(scope.row.id)"
+            v-hasPermi="['electronicRecordInfo:electronicRecordInfo:info']"
+          >詳情
+          </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <pagination
+      v-show="total>0"
+      :total="total"
+      :page.sync="queryParams.pageNum"
+      :limit.sync="queryParams.pageSize"
+      @pagination="getList"
+    />
+
+    <el-dialog title="文獻資源詳情" :visible.sync="open" v-if="open"  width="70%"append-to-body>
+      <info :id="id" :dict="dict.type"/>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="open = false">確 定</el-button>
+        <el-button @click="open = false">取 消</el-button>
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import {
+  addLiteratureResource,
+  delLiteratureResource,
+  getLiteratureResource,
+  listLiteratureResource,
+  submitAudit,
+  updateLiteratureResource
+} from "@/api/literatureResource/literatureResource";
+import ExportExcelModal from "@/components/ImportExcel/index.vue";
+import Info from "@/views/literatureResource/literatureResource/info.vue";
+import {downloadFile} from "@/api/system/file";
+
+export default {
+  name: "LiteratureResourceRelease",
+  components: {Info, ExportExcelModal},
+  dicts: ['literature_resource_type', 'sys_audit_status'],
+  data() {
+    return {
+      filePrefix: process.env.VUE_APP_BASE_API,
+      id: null,
+      audit: false,
+      infoOpen: false,
+      additionalFields: [],
+      // 遮罩層
+      loading: true,
+      // 選中數組
+      ids: [],
+      // 非單個禁用
+      single: true,
+      // 非多個禁用
+      multiple: true,
+      // 显示搜索條件
+      showSearch: false,
+      // 總條數
+      total: 0,
+      // 文獻資源表格數據
+      literatureResourceList: [],
+      statusOptions: [
+        {
+          status: 3,
+          label: "未發佈"
+        },
+        {
+          status: 4,
+          label: "已發佈"
+        }
+      ],
+      // 彈出層標題
+      title: "",
+      // 是否显示彈出層
+      open: false,
+      // 附加字段3時間範圍
+      daterangePublishDate: [],
+      // 附加字段3時間範圍
+      daterangeAuditTime: [],
+      // 附加字段3時間範圍
+      daterangeReleaseTime: [],
+      // 查詢參數
+      queryParams: {
+        pageNum: 1,
+        pageSize: 10,
+        name: null,
+        author: null,
+        authorUnit: null,
+        source: null,
+        publishDate: null,
+        excerpt: null,
+        keyWord: null,
+        funded: null,
+        topic: null,
+        album: null,
+        specialTopic: null,
+        pagination: null,
+        pageNumber: null,
+        categoryNumber: null,
+        size: null,
+        typeId: null,
+        annex: null,
+        statusScope: "3,4",
+        auditBy: null,
+        auditTime: null,
+        releaseBy: null,
+        releaseTime: null,
+      },
+      // 表單參數
+      form: {},
+      selectDatas: []
+    };
+  },
+  created() {
+    this.getList();
+  },
+  methods: {
+    downloadFile,
+    /** 查詢文獻資源列表 */
+    getList() {
+      this.loading = true;
+      this.queryParams.params = {};
+      if (null != this.daterangePublishDate && '' != this.daterangePublishDate) {
+        this.queryParams.params["beginPublishDate"] = this.daterangePublishDate[0];
+        this.queryParams.params["endPublishDate"] = this.daterangePublishDate[1];
+      }
+      if (null != this.daterangeAuditTime && '' != this.daterangeAuditTime) {
+        this.queryParams.params["beginAuditTime"] = this.daterangeAuditTime[0];
+        this.queryParams.params["endAuditTime"] = this.daterangeAuditTime[1];
+      }
+      if (null != this.daterangeReleaseTime && '' != this.daterangeReleaseTime) {
+        this.queryParams.params["beginReleaseTime"] = this.daterangeReleaseTime[0];
+        this.queryParams.params["endReleaseTime"] = this.daterangeReleaseTime[1];
+      }
+      listLiteratureResource(this.queryParams).then(response => {
+        this.literatureResourceList = response.rows;
+        this.total = response.total;
+        this.loading = false;
+      });
+    },
+    // 取消按鈕
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+    // 表單重置
+    reset() {
+      this.form = {
+        id: null,
+        name: null,
+        author: null,
+        authorUnit: null,
+        source: null,
+        publishDate: null,
+        excerpt: null,
+        keyWord: null,
+        funded: null,
+        topic: null,
+        album: null,
+        specialTopic: null,
+        pagination: null,
+        pageSize: null,
+        categoryNumber: null,
+        size: null,
+        typeId: null,
+        annex: null,
+        additionalFields1: null,
+        additionalFields2: null,
+        additionalFields3: null,
+        status: null,
+        auditBy: null,
+        auditTime: null,
+        releaseBy: null,
+        releaseTime: null,
+        createBy: null,
+        createTime: null,
+        updateBy: null,
+        updateTime: null
+      };
+      this.resetForm("form");
+    },
+    /** 搜索按鈕操作 */
+    handleQuery() {
+      this.queryParams.pageNum = 1;
+      this.getList();
+    },
+    /** 重置按鈕操作 */
+    resetQuery() {
+      this.daterangePublishDate = [];
+      this.daterangeAuditTime = [];
+      this.daterangeReleaseTime = [];
+      this.resetForm("queryForm");
+      this.handleQuery();
+    },
+    // 多選框選中數據
+    handleSelectionChange(selection) {
+      this.ids = selection.map(item => item.id)
+      this.single = selection.length !== 1
+      this.selectDatas = selection
+      this.multiple = !selection.length
+    },
+    handleInfo(id) {
+      this.id = id
+      this.open = true
+    },
+    handleBatchPublish() {
+      try {
+        this.selectDatas.forEach(a => {
+          if (a.status !== 3){
+            this.$message({
+              message: '已審核狀態的文獻資源方可發布',
+              type: 'error'
+            })
+            throw new Error('已審核狀態的文獻資源方可發布')
+          }
+        })
+      } catch (e) {
+        return;
+      }
+      this.$modal.confirm('是否發布此' + this.ids.length + '條文獻資源？').then(() => {
+        submitAudit(this.ids.toString(), 4).then(res => {
+          this.getList();
+          this.$modal.msgSuccess("發布成功");
+        })
+      })
+    },
+    handleBatchCancelPublish() {
+      try {
+        this.selectDatas.forEach(a => {
+          if (a.status !== 4){
+            this.$message({
+              message: '已發布狀態的文獻資源方可取消發布',
+              type: 'error'
+            })
+            throw new Error('已發布狀態的文獻資源方可取消發布')
+          }
+        })
+      } catch (e) {
+        return;
+      }
+      this.$modal.confirm('是否取消發布此' + this.ids.length + '條文獻資源？').then(() => {
+        submitAudit(this.ids.toString(), 3).then(res => {
+          this.getList();
+          this.$modal.msgSuccess("取消發布成功");
+        })
+      })
+    },
+    handlePublish(id) {
+      this.$modal.confirm('確認發布此文獻資源？').then(() => {
+        submitAudit(id, 4).then(res => {
+          this.infoOpen = false
+          this.getList();
+          this.$modal.msgSuccess("發布成功");
+        })
+      })
+    },
+    handleCancelPublish(id) {
+      this.$modal.confirm('是否將此文獻資源取消發布？').then(() => {
+        submitAudit(id, 3).then(res => {
+          this.getList();
+          this.$modal.msgSuccess("取消發布成功");
+        })
+      })
+    }
+  }
+};
+</script>

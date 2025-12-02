@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BambooSlipsImageMapper">
+
+    <resultMap type="BambooSlipsImage" id="BambooSlipsImageResult">
+        <result property="id"    column="id"    />
+        <result property="bambooSlipsId"    column="bamboo_slips_id"    />
+        <result property="name"    column="name"    />
+        <result property="type"    column="type"    />
+        <result property="direction"    column="direction"    />
+        <result property="url"    column="url"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBambooSlipsImageVo">
+        select id, bamboo_slips_id, name, type, direction, url, create_by, create_time from bamboo_slips_image
+    </sql>
+
+    <select id="selectBambooSlipsImageList" parameterType="BambooSlipsImage" resultMap="BambooSlipsImageResult">
+        <include refid="selectBambooSlipsImageVo"/>
+        <where>
+            <if test="bambooSlipsId != null "> and bamboo_slips_id = #{bambooSlipsId}</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="direction != null  and direction != ''"> and direction = #{direction}</if>
+        </where>
+    </select>
+
+    <select id="selectBambooSlipsImageById" parameterType="Long" resultMap="BambooSlipsImageResult">
+        <include refid="selectBambooSlipsImageVo"/>
+        where id = #{id}
+    </select>
+    <select id="getIdByCondizione" resultType="java.lang.Long">
+        select id
+        from bamboo_slips_image
+        where bamboo_slips_id = #{bambooSlipsId}
+          and type = #{type}
+          and direction = #{direction}
+        limit 1
+    </select>
+
+    <insert id="insertBambooSlipsImage" parameterType="BambooSlipsImage" useGeneratedKeys="true" keyProperty="id">
+        insert into bamboo_slips_image
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bambooSlipsId != null">bamboo_slips_id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="type != null and type != ''">type,</if>
+            <if test="direction != null and direction != ''">direction,</if>
+            <if test="url != null and url != ''">url,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bambooSlipsId != null">#{bambooSlipsId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="direction != null and direction != ''">#{direction},</if>
+            <if test="url != null and url != ''">#{url},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBambooSlipsImage" parameterType="BambooSlipsImage">
+        update bamboo_slips_image
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bambooSlipsId != null">bamboo_slips_id = #{bambooSlipsId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="direction != null and direction != ''">direction = #{direction},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBambooSlipsImageById" parameterType="Long">
+        delete from bamboo_slips_image where id = #{id}
+    </delete>
+
+    <delete id="deleteBambooSlipsImageByIds" parameterType="String">
+        delete from bamboo_slips_image where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.IndexMapper">
+    <select id="totalNum" resultType="com.ruoyi.system.domain.vo.IndexTotalNumVo">
+        select (select count(1) from bamboo_slips)           as bambooSlipsNum,
+               (select count(1) from character_pattern)      as characterPatternNum,
+               (select count(1) from electronic_record_info) as electronicRecordInfoNum,
+               (select count(1) from literature_resource)    as literatureResourceNum
+    </select>
+    <select id="getBambooSlipsCountByGeneralCalled" resultType="java.lang.Integer">
+        select count(1) from bamboo_slips where general_called_id = #{generalCalledId}
+    </select>
+    <select id="getSearchCountByDate" resultType="java.lang.Integer">
+        select count(1)
+        from sys_user_search_record
+        where search_time between concat(#{date}, ' 00:00:00') and concat(#{date}, ' 23:59:59')
+    </select>
+    <select id="totalNumRelease" resultType="com.ruoyi.system.domain.vo.IndexTotalNumVo">
+        select (select count(1) from bamboo_slips where status = 4)           as bambooSlipsNum,
+               (select count(1) from character_pattern where status = 4)      as characterPatternNum,
+               (select count(1) from electronic_record_info where status = 4) as electronicRecordInfoNum,
+               (select count(1) from literature_resource where status = 4)    as literatureResourceNum,
+               (select count(1) from expert_info where status = 4)            as expertNum,
+               (select count(1)
+                from bamboo_slips_annotation a
+                         left join bamboo_slips b on a.bamboo_slips_id = b.id
+                where b.status = 4)                                           as annotationNum
+    </select>
+    <select id="getSearchTotal" resultType="java.lang.Integer">
+        select count(1)
+        from sys_user_search_record
+    </select>
+</mapper>

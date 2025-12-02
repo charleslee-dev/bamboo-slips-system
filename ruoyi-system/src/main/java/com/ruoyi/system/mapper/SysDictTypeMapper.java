@@ -1,0 +1,83 @@
+package com.ruoyi.system.mapper;
+
+import java.util.List;
+import com.ruoyi.common.core.domain.entity.SysDictType;
+
+/**
+ * 字典表 数据层
+ * 
+ * @author ruoyi
+ */
+public interface SysDictTypeMapper
+{
+    /**
+     * 根据条件分页查询字典類型
+     * 
+     * @param dictType 字典類型信息
+     * @return 字典類型集合信息
+     */
+    public List<SysDictType> selectDictTypeList(SysDictType dictType);
+
+    /**
+     * 根据所有字典類型
+     * 
+     * @return 字典類型集合信息
+     */
+    public List<SysDictType> selectDictTypeAll();
+
+    /**
+     * 根据字典類型ID查询信息
+     * 
+     * @param dictId 字典類型ID
+     * @return 字典類型
+     */
+    public SysDictType selectDictTypeById(Long dictId);
+
+    /**
+     * 根据字典類型查询信息
+     * 
+     * @param dictType 字典類型
+     * @return 字典類型
+     */
+    public SysDictType selectDictTypeByType(String dictType);
+
+    /**
+     * 通过字典ID刪除字典信息
+     * 
+     * @param dictId 字典ID
+     * @return 结果
+     */
+    public int deleteDictTypeById(Long dictId);
+
+    /**
+     * 批量刪除字典類型信息
+     * 
+     * @param dictIds 需要刪除的字典ID
+     * @return 结果
+     */
+    public int deleteDictTypeByIds(Long[] dictIds);
+
+    /**
+     * 新增字典類型信息
+     * 
+     * @param dictType 字典類型信息
+     * @return 结果
+     */
+    public int insertDictType(SysDictType dictType);
+
+    /**
+     * 修改字典類型信息
+     * 
+     * @param dictType 字典類型信息
+     * @return 结果
+     */
+    public int updateDictType(SysDictType dictType);
+
+    /**
+     * 校验字典類型称是否唯一
+     * 
+     * @param dictType 字典類型
+     * @return 结果
+     */
+    public SysDictType checkDictTypeUnique(String dictType);
+}

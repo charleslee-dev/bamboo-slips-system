@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-新用戶注冊</title>
+    <meta content="簡牘學術資源數據共享平台" name="viewport">
+    <link href="../css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link href="../css/page/loginAndRegedit/regedit.css" rel="stylesheet">
+    <link href="../css/page/common/header.css" rel="stylesheet">
+</head>
+
+<body>
+<div>
+    <div id="nav-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-md">
+                <div class="navbar-collapse" id="collapsibleNavbar"
+                     style="display: flex;justify-content: space-between;">
+                    <img class="navbar-brand align-self-end col-8 col-xl-4 col-sm-6 col-lg-5 col-sm-6"
+                         onclick="Index()"
+                         src="../images/common/navBG-New.png" style="padding-left: 0;"></img>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <div class="container customContainer">
+        <div class="card w-100">
+            <h4 class="card-title text-center mt-5">新用戶注冊</h4>
+            <div class="card-body">
+                <form class="was-validated" id="form" novalidate>
+                    <div class="form-group">
+                        <label for="userName">用戶名 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="userName" placeholder="請輸入用戶名" required type="text">
+                            <div class="invalid-feedback">請輸入用戶名</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="realName">真實姓名：</label>
+                        <div class="form-row">
+                            <input class="form-control" id="realName" placeholder="請輸入您的真實姓名"
+                                   placeholder="請輸入您的真實姓名"
+                                   required type="text">
+                            <div class="invalid-feedback">請輸入您的真實姓名</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="workUnit">工作單位 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="workUnit" placeholder="請輸入您的工作單位" required
+                                   title="請輸入您的工作單位" type="text">
+                            <div class="invalid-feedback">請輸入您的工作單位</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">單位地址 :</label>
+                        <div class="form-row">
+                            <select class="form-control col-md-12" id="country" onchange="changeCountry()">
+                                <option value="">請選擇國家</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="addressGroup">
+
+                    </div>
+                    <div class="form-group">
+                        <label for="email">電子郵件 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="email"
+                                   pattern="^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$"
+                                   placeholder="請輸入郵件地址"
+                                   placeholder="請輸入郵件地址"
+                                   required type="email">
+                            <div class="invalid-feedback">請輸入郵件地址</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">手機號碼 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="phone" pattern="^1[3456789][0-9]{9}$"
+                                   placeholder="請輸入手機號碼"
+                                   required title="請輸入手機號碼" type="tel">
+                            <div class="invalid-feedback">請輸入手機號碼</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密碼 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="password" placeholder="請輸入密碼" required type="password">
+                            <div class="invalid-feedback">請輸入密碼</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordTwo">請再次輸入密碼 :</label>
+                        <div class="form-row">
+                            <input class="form-control" id="passwordTwo" onkeyup="checkpassword()"
+                                   placeholder="請再次輸入密碼"
+                                   required type="password"/>
+                            <div class="invalid-feedback">請再次輸入密碼</div>
+                            <span id="tishi"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordTwo">請輸入郵箱驗證碼 :</label>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <input class="form-control " id="validateCode" placeholder="請輸入郵箱驗證碼"
+                                       required type="text"/>
+                                <div class="input-group-append">
+                                    <button class="verification-button" id="sendButton" onclick="sendRegisterCode()">
+                                        發送郵箱驗證碼
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">請輸入郵箱驗證碼</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex;justify-content:space-between;">
+                        <label>
+                            <input id="option" name="group" type="checkbox" value="1">
+                            <a class="disclaimersA" data-target="#myModal" data-toggle="modal"
+                               style="margin-left: 5px;color:#000;margin-bottom:15px"
+                               type="button">
+                                申請須知
+                            </a>
+                        </label>
+                        <span><a href="../index.html">返回首頁</a>
+                                已有賬戶？<a href="login.html">去登錄</a>
+                            </span>
+                    </div>
+                    <button class="btn" onclick="doRegedit()"
+                            style="width: 100%;height: 50px;background-color: #7F2C2C;color: white;"
+                            type="button">注 冊
+                    </button>
+                </form>
+
+            </div>
+            <div>
+                <div class="col-sm-12 col-md-12 col-lg-5 disclaimers">
+                    <!-- 模態框 -->
+                    <div class="modal fade" id="myModal">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <!-- 模態框頭部 -->
+                                <div class="modal-header">
+                                    <h6 class="modal-title">申請須知</h6>
+                                    <button class="close" data-dismiss="modal"
+                                            type="button">&times;
+                                    </button>
+                                </div>
+
+                                <!-- 模態框主體 -->
+                                <div
+                                        style="font-size: 14px; margin:10px 20px 20px 20px;line-height: 25px;text-indent: 30px;padding: 10px;letter-spacing: 1.2px;text-align: justify;">
+                                    <div>
+                                        1.申請人對賬號及密碼負有完全保管的責任，不得轉借他人使用。
+                                    </div>
+                                    <div>
+                                        2.本數據庫以提供學術研究為目的，申請人不得將數據庫任何內容用於在線流通或進行商業行為。
+                                    </div>
+                                    <div>
+                                        3.申請人在此明確授權我們網站擁有申請人所上傳作品的使用權，包括但不限於作品的複製、發行、展覽、表演、放映、廣播、信息網絡傳播等權利。
+                                        我們網站將採取合理的技術措施和管理措施，保護申請人的作品免受未經授權的訪問、複製、修改、傳播等侵害。
+                                    </div>
+                                    <div>
+                                        4.申請人應確保所上傳的作品不侵犯任何第三方的知識產權或其他合法權益，並對此承擔全部法律責任。
+                                    </div>
+                                    <div>
+                                        5.如有其他用戶或第三方希望引用申請人所上傳的作品，應明確註明出處為申請人在我們網站上的個人主頁或作品展示頁面。
+                                    </div>
+                                    <div>
+                                        6.如申請人在公開出版發表的作品上引用申請人所上傳至我們網站的作品，希望申請人能夠註明來源，並保留相應的版權標識和作者信息。
+                                    </div>
+                                    <div>
+                                        7.如有違反上述規定者，本數據庫管理單位將註銷其賬號，不得再使用本數據庫。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--消息提示-->
+    <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+        <div aria-atomic="true" aria-live="assertive" class="toast hide" data-delay="3000" id="liveToast"
+             role="alert">
+            <div class="toast-header">
+                <strong class="mr-auto">溫馨提醒</strong>
+                <button aria-label="Close" class="ml-2 mb-1 close" data-dismiss="toast" type="button">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body" id="toastString">
+                請輸入搜索內容
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</div>
+<script src="../js/common/ajaxUtils.js"></script>
+<script src="../js/page/loginAndRegedit/regedit.js"></script>
+<script src="../js/common/china-area-data.js"></script>
+</body>
+
+</html>

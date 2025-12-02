@@ -1,0 +1,91 @@
+/*导航栏样式*/
+#nav-header {
+    background-image: url('../../../images/index/navBg-New.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    /*height: 180px;*/
+    /*margin-top: 59px;*/
+}
+
+#nav-header li {
+    width: 90px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #642600;
+}
+
+#nav-header li:hover {
+    background-color: #CBB687;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    text-align: center;
+}
+
+.navbar {
+    padding: 0 !important;
+    /*margin-top: 59px;*/
+}
+
+#nav-header li a:hover {
+    color: #ffffff !important;
+}
+
+#nav-header img {
+    width: 30%;
+}
+
+.nav {
+    background-color: white;
+    box-shadow: 0 1px 5px gray;
+}
+
+#collapsibleNavbar {
+    height: 100%;
+    margin-top: 1%;
+    /* margin-bottom: 1%; */
+}
+
+.container {
+    height: 100%;
+}
+
+
+#userInfo a:nth-child(1) {
+    font-size: 14px;
+}
+#userInfo{
+    font-size: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+.dropdown_button{
+    border: 0;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 130px;
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {background-color: #f1f1f1;}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}

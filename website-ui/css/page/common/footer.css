@@ -1,0 +1,13 @@
+/*主体*/
+.bottomPage {
+    position: relative;
+    /* bottom:0; */
+    width: 100%;
+    padding: 20px 60px 25px 60px;
+    background-color: #2C2C2C;
+}
+.bottomPage span {
+    margin-top: 12px;
+    font-size: 12px;
+    text-align: center;
+}

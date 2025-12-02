@@ -1,0 +1,62 @@
+/*主体背景*/
+body {
+    background-image: url('../../../images/loginAndRegedit/logoBg.png');
+    background-repeat: no-repeat;
+    /* 设置背景图片填充整个窗口 */
+    background-size: auto;
+    background-position: center center;
+}
+/*原生样式拓展*/
+.customContainer {
+    margin-top: 7%;
+    margin-bottom: 5.4%;
+    height: 80vh;
+}
+/*卡片*/
+.card {
+    /*border-radius: 30px;*/
+    box-shadow: 3px 3px 12px gray;
+    border: 15px solid transparent;
+    border-image: url("../../../images/searchReturn/ing.png") 15 repeat;
+}
+.card-body {
+    padding: 30px 55px 62px 55px;
+}
+.input-group *{
+    height: 45px;
+}
+.input-left{
+    border-left: none;
+}
+.input-right{
+    /*border-right: none;*/
+}
+.input-right-group {
+    border-right: none;
+    background: none;
+}
+.input-left-group {
+    border-left: none;
+    background: none;
+    padding: 0;
+}
+
+#collapsibleNavbar div a:nth-child(1) {
+    padding: 9px 5px;
+    border-radius: 50%;
+    font-size: 14px;
+    margin-right: 10px;
+    display: none;
+}
+
+#collapsibleNavbar div a:nth-child(2) {
+    padding: 9px 5px;
+    border-radius: 50%;
+    font-size: 14px
+}
+
+@media (max-width: 991px) {
+    .small-hide {
+        display: none;
+    }
+}

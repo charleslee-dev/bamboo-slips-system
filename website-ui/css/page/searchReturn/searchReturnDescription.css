@@ -1,0 +1,217 @@
+/*主体背景*/
+body {
+    background-image: url('../../../images/searchReturn/returnBg.png');
+    background-repeat: no-repeat;
+    /* 设置背景图片填充整个窗口 */
+    background-size: cover;
+}
+
+/*卡片样式*/
+.card {
+    background: none;
+    margin: 2% 1%;
+    border: none;
+}
+
+.card-header {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.card-body {
+    padding: 0;
+}
+
+.card-footer {
+    background: none;
+    border: none;
+}
+
+.alert {
+    border-radius: 50px;
+    font-size: 14px;
+    padding: 5px 10px;
+    background-color: #C28C3A;
+}
+
+.close {
+    padding: 0 6px 0 0 !important;
+}
+
+.returnItems {
+    /*margin-top: 15px;*/
+    background-color: #FFFFFF;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 5px 5px 5px lightgray;
+    min-height: 70vh;
+    border: 15px solid transparent;
+    border-image: url("../../../images/searchReturn/ing.png") 15 repeat;
+}
+
+
+
+.mediaBox {
+    padding: 5px 22px;
+    cursor:pointer;
+}
+
+.mediaBox h6 {
+    color: #7F2C2C;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.mediaBox * {
+    font-size: 14px;
+}
+.abstract{
+    overflow:hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+
+.toolBox img{
+    height: 20px;
+    margin-right: 5px;
+}
+
+.mediaImgBox {
+    border: 2px solid #CBB687;
+}
+
+#searchTool {
+    display: flex;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#searchTool div:nth-child(3):hover {
+    cursor: pointer;
+}
+
+.selectToolReturn {
+    background-color: #F4F3EE;
+    height: 42px;
+    padding: 0px 18px;
+}
+
+.selectToolReturn * {
+    font-size: 14px;
+}
+
+#pageBody {
+    /*display: flex;*/
+    /*justify-content: space-between;*/
+    /*align-items: flex-start;*/
+}
+
+#collapseBox {
+    background-color: white;
+    border-radius: 15px;
+}
+
+#collapseBox .row {
+}
+
+#collapseBox .row div:nth-child(1) {
+    /*padding: 0;*/
+}
+
+#collapseBox .row div:nth-child(2) {
+    /*padding: 0;*/
+}
+
+#collapseBox .row div:nth-child(3) {
+    /*padding: 0;*/
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#collapseBox .input-group-prepend select {
+    border-radius: 0;
+}
+
+#collapseBox .input-group-append span {
+    border-radius: 0;
+    background: none;
+}
+
+#collapseBox .input-group-append select {
+    border-radius: 0;
+}
+
+@media (max-width: 991px) {
+    #leftMenu {
+        margin-top: 50px;
+    }
+}
+
+.noViewShow {
+    display: none;
+}
+
+.pageTool {
+
+}
+
+.pageTool a{
+    margin-left: 10px;
+    border-radius: 10px !important;
+    color: black;
+}
+.page-link{
+    cursor: pointer;
+}
+
+#leftMenu {
+    width: 90%;
+    /* height: 80%; */
+    height: 69.5vh;
+    background-color: #FBF5E9;
+    margin-top: 80px;
+    padding:15px 1%;
+    border: 15px solid transparent;
+    border-image: url("../../../images/searchReturn/ing.png") 15 round;
+    margin-bottom: 10px;
+    /* background-image: url("../../../images/searchReturn/LeftMenu.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%; */
+    text-align: center;
+}
+
+#leftMenu * {
+    font-size: 14px;
+}
+
+#leftMenu p {
+    /* border-bottom: 1px dotted gray; */
+    cursor:pointer;
+    margin-bottom: 0.5rem;
+}
+
+#leftMenu h6 {
+    font-weight: bold;
+    text-align: center;
+    color: #7F2C2C;
+    font-size: 14px;
+}
+
+#leftMenu p label {
+    padding: 2% 1%;
+    width: 90%;
+    cursor:pointer;
+    background-image: url('../../../images/index/navbg.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: white;
+}

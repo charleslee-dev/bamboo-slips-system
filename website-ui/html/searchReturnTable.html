@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-文獻檢索</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/searchReturn/searchReturnTable.css">
+</head>
+<body>
+<div id="header"></div>
+<div class="container">
+    <div class="gridTable">
+        <div class="row">
+            <div class="col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-2 offset-lg-0 col-xl-2 offset-xl-0 d-none d-lg-block justify-content-center p-0">
+                <div class="filtrateMenu">
+                <h6>數字簡牘</h6>
+                <p id="science">
+                    <label for="science">学术期刊</label>
+                </p>
+                <p id="science">
+                    <label for="science">硕工论文</label>
+                </p>
+                <p id="science">
+                    <label for="science">国际会议</label>
+                </p>
+                <p id="science">
+                    <label for="science">国内会议</label>
+                </p>
+                <p id="science">
+                    <label for="science">报纸</label>
+                </p>
+                <p id="science">
+                    <label for="science">年鉴</label>
+                </p>
+            </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10 p-0">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-sm-12 offset-sm-0 col-md-12 offset-md-0 col-lg-3 offset-lg-0 col-xl-3 offset-xl-0 d-flex align-items-center">
+                                <h6 style="border-left: 5px solid #7F2C2C;padding-left: 15px;display: inline-block;margin-bottom: 0px;">文獻檢索</h6>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-9 col-xl-9">
+                                <div>
+                                    <div id="searchTool">
+                                        <input type="text" id="searchInput" placeholder="請輸入題目關鍵詞" class="form-control form-control-sm d-inline-block" style="width: 42%;">
+                                        <button type="button" class="btn btn-sm"
+                                                style="background-color: #9A362D;color: white;margin-left: 15px"
+                                                onclick="searchInfoKeyWord()">
+                                            <img src="../images/searchReturn/searchLogo.png" alt="" style="margin-right: 5px">搜索
+                                        </button>
+                                        <div data-toggle="collapse" data-target="#collapseBox" style="margin-left: 15px;font-size: 14px">
+                                            高級查詢 >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="collapseBox" class="collapse mt-3 mb-3" style="font-size: 14px">
+                            <div id="searchConditions">
+                                <div class="d-inline-flex justify-content-between w-100 align-items-center mt-3">
+                                    <div class="text-center ml-3 mr-2 h-100" style="width: 100px;height: 100%">
+                                        <!--nbsp-->
+                                    </div>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <select id="searchMenu1" class="form-control form-control-sm" onchange="selectConditionChange(this)">
+                                                <option value="name">题名</option>
+                                                <option value="author">作者</option>
+                                                <option value="authorUnit">作者單位</option>
+                                                <option value="source">來源</option>
+                                                <option value="publishDateStart">發表時間開始</option>
+                                                <option value="publishDateEnd">發表時間結束</option>
+                                                <option value="excerpt">摘要</option>
+                                                <option value="keyWord">關鍵字</option>
+                                                <option value="funded">基金資助</option>
+                                                <option value="topic">主題</option>
+                                                <option value="album">專輯</option>
+                                                <option value="specialTopic">專題</option>
+                                                <option value="pagination">頁碼</option>
+                                                <option value="pageNumber">頁數</option>
+                                                <option value="categoryNumber">分頁號</option>
+                                                <option value="typeId">类型</option>
+                                            </select>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" aria-label="查詢" placeholder="請輸入需要查詢的内容">
+                                        <div class="input-group-append">
+                                            <select class="form-control form-control-sm">
+                                                <option value="1">精確</option>
+                                                <option value="2">模糊</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="ml-3 mr-3" style="width: 62px" onclick="addSearchConditions(this)">
+                                        <img src="../images/common/addItem.png" alt="">
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between w-100 align-items-center mt-4">
+                                    <div class="font-weight-bold ml-3 mr-2 d-inline-flex justify-content-center align-items-center" style="width: 100px;height: 31px">
+                                        <div>時間範圍</div>
+                                    </div>
+                                    <div class="input-group .input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text" style="background: none;border-radius: 0;font-size: 14px;padding: 0 10px;">發佈時間</div>
+                                        </div>
+                                        <input type="date" id="startDate" class="form-control form-control-sm" aria-label="查詢" placeholder="請輸入需要查詢的内容">
+                                        <div class="d-flex align-items-center ml-1 mr-1">
+                                            <img src="../images/common/removeItem.png" alt="">
+                                        </div>
+                                        <input type="date" id="endDate" class="form-control form-control-sm" aria-label="查詢" placeholder="請輸入需要查詢的内容">
+                                    </div>
+                                    <div style="width: 100px;height: 31px">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-center align-content-center mt-4 pb-3">
+                                <button class="btn btn-sm btn-light" style="width: 150px" onclick="resetSelectConditions(this)">重置条件</button>
+                                <button class="btn btn-sm" style="background-color: #7F2C2C;color: white;margin-left: 15px;width: 150px" onclick="searchInfoPlus()">检索</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--卡片主體-->
+                    <div class="card-body">
+                        <div class="selectToolReturn mt-3 d-flex align-items-center returning" >
+                            <span style="color: #767676;display: inline-block;" id="selectReturnString">簡牘檢索 / 查詢詞：無 / 38個符合的項目</span>
+                        </div>
+                        <div class="tableStyle h-100">
+                            <table class="table table-borderless table-striped">
+                                <thead class="thead-other table-active" style="height:5%;width: 100%;">
+                                  <tr style="height: 30px;width: 100%;">
+                                    <th style="padding: 6px;">題名</th>
+                                    <th style="width: 10%;padding: 6px;">作者</th>
+                                    <th style="width: 8%;padding: 6px;">主题</th>
+                                    <th style="width: 12%;padding: 6px;">發表時間</th>
+                                    <th style="width: 10%;padding: 6px;">類別</th>
+                                    <th style="width: 15%;padding: 6px;">操作</th>
+                                  </tr>
+                                </thead>
+                                <tbody class="tbodying">
+                                  <tr style="height: 30px;">
+                                    <td>造血干细胞移植患者中钙神经蛋白抑制剂致疼痛综合征的文献分析</td>
+                                    <td>卢阳;杜增;谢林;金吉;赵明</td>
+                                    <td>第三十六届中国（天津）2022’IT、网络、信息技术、电子、</td>
+                                    <td>2023-04-05</td>
+                                    <td>123</td>
+                                    <td><div class="tableTool">
+                                            <img class="btn1" src="../images/searchReturn/xiazai.png" alt="">
+                                            <img class="btn2" src="../images/searchReturn/read.png" alt="">
+                                    </div></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pageTool mb-3">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-8 offset-lg-2">
+                            <ul class="pagination pagination-sm justify-content-end m-0">
+                                <li class="page-item" id="prev"><a class="page-link" onclick="goPrevious()"><</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(1)">1</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(2)">2</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(3)">3</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(4)">4</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(5)">5</a></li>
+                                <li class="page-item"><a class="page-link" onclick="goToPageNum(6)">6</a></li>
+                                <li class="page-item" id="next"><a class="page-link" onclick="goNext()">></a></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-12 col-md-12 col-lg-2 d-flex justify-content-end align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="ml-2" style="font-size: 14px">跳至</div>
+                                <input type="text"
+                                       id="goToPage"
+                                       class="border border-white"
+                                       style="width: 50px; margin: auto 10px;">
+                                <div style="font-size: 14px">页</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--消息提示-->
+    <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+        <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true" data-delay="3000">
+            <div class="toast-header">
+                <strong class="mr-auto">溫馨提醒</strong>
+                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body" id="toastString">
+                請輸入搜索内容
+            </div>
+        </div>
+    </div>
+</div>
+<div id="footer"></div>
+<script src="../js/common/ajaxUtils.js"></script>
+<script src="../js/page/searchReturn/searchReturnTable.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/*主体背景*/
+body {
+    background-image: url('../../../images/index/bodyBG-new.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+
+    /* 设置背景图片填充整个窗口 */
+    /* background-size: cover; */
+}
+
+/*搜索栏*/
+#searchLab {
+    height: 25vh;
+}
+/* 超大型设备（大型笔记本电脑和台式机，1200 像素及以下） */
+@media only screen and (max-width: 1200px) {
+    #searchLab {
+        height: 50vh;
+    }
+}
+
+#searchSelect input {
+    height: auto;
+    background:rgba(0,0,0,0);
+    outline: 0;
+    box-shadow: none;
+    border: none transparent;
+    font-size: 14px;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+#searchSelect {
+    height: 96px;
+}
+
+#searchSelect .input-group {
+    background-image: url(../../../images/index/searchInput.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    padding: 0 5%;
+    margin-left: 4%;
+}
+
+#searchSelect select {
+    border-color: transparent;
+    background:rgba(0,0,0,0);
+    outline: none;
+    font-size: 14px;
+}
+option {
+    padding: 15px 10px;
+    background-color: #f0e0ab;
+    -webkit-appearance:none;
+    appearance:none;
+}
+option:hover{
+    background-color: #f5df14;
+}
+
+#searchHistory {
+}
+
+#searchHistory a{
+    font-size: 14px;
+    margin-right: 30px;
+    text-decoration: none;
+}
+
+.searchHistoryItem {
+    width: 22px;
+    transition: transform 0.3s ease;
+}
+
+/*简牍地图*/
+#mapBody {
+    height: 61vh;
+    background-repeat: no-repeat;
+    /* background-position: 60px center; */
+    background-size: 100% 100%;
+    background-image: url('../../../images/index/map.png');
+    position: relative;
+    width: 100%;
+    /*margin-top: 30px;*/
+}
+
+.item {
+    position: absolute;
+}
+
+.itemTogether {
+    width: 56px;
+    height: 47px;
+    background-image: url("../../../images/index/cityLogo.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hidden-items {
+    position: absolute;
+    left: 70px;
+    top: -70px;
+    display: flex;
+    justify-content: space-between;
+    /*width: 220px;*/
+}
+
+.hidden-item {
+    cursor:pointer;
+    width: 40px;
+    font-size: 15px;
+    padding-left: 3px;
+    height: 137px;
+    opacity: 1;
+    margin-left: 10px;
+    transition: opacity 0.2s;
+    background-image: url("../../../images/index/book.png");
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.hidden-item-first {
+    /* cursor:pointer; */
+    width: 27px;
+    height: 52px;
+    opacity: 1;
+    margin-top: 40px;
+    transition: opacity 0.2s;
+    background-image: url("../../../images/index/dunhuang.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.text-align-admin {
+    writing-mode: vertical-lr; /* 设置文字竖排方向为从上到下 */
+    text-orientation: upright; /* 设置文字竖排方向为正常方向 */
+    white-space: nowrap; /* 防止文字换行 */
+    align-items: center;
+    font-family: 仿宋;
+    font-weight: bold;
+}
+
+.hidden-item:hover {
+    transform: translateY(-10px);
+}
+
+.hidden-item.active {
+    opacity: 1;
+}
+
+.topFloor {
+    z-index: 9999;
+}
+
+#collapsibleNavbar {
+    height: 100%;
+}
+
+.fade-right {
+    transform: translateX(100%);
+    animation: fadeRight 0.5s;
+}
+
+.nav-text {
+    width: 400px;
+}
+
+.nav-text div:nth-child(1) {
+    font-size: 26px;
+    color: #5A2F06;
+}
+
+.nav-text div:nth-child(2) {
+    font-size: 17px;
+    color: #5A2F06;
+}
+
+.nav-img {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.nav-img img{
+    height: 100px;
+}
+
+.boxBorder {
+    margin-left: 4.5%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+}
+/* 免責聲明 */
+.disclaimers{
+    margin-left: 50%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+@media only screen and (min-width: 991px){
+    .boxBorder::before {
+        content: '';
+        height: 80%;
+        border-left: 2px solid #988548
+    }
+}
+
+@media only screen and (max-width: 991px){
+    /*搜索栏*/
+    #searchLab {
+        height: 42vh;
+    }
+
+    .nav-img {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .nav-img img{
+        height: 100px;
+    }
+
+    .boxBorder {
+    margin-left: 0%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+    }
+}
+#userInfo .text-dark {
+    background-color: white;
+    padding: 10px 8px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+#userInfo .text-logout {
+    margin-left: 20px;
+}
+
+#userInfo  a:nth-child(3) {
+    margin-left: 10px;
+    color: white;
+    display: none;
+}
+
+#userInfo  a:nth-child(4) {
+    margin-left: 10px;
+    color: white;
+    display: none;
+}
+.headerText{
+    position: relative;
+    top: 0.7rem;
+}
+#userInfo{
+    display: flex;
+    justify-content: flex-end;
+    /*margin-left: 100rem;*/
+    padding: 15px 15px 0px 0px;
+}
+

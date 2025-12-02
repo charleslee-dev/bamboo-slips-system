@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-查看詳情</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/bambooDetails/bambooDetails.css">
+    <link rel="stylesheet" href="../css/bootstrap/viewer.css">
+</head>
+
+<body>
+    <div>
+        <div id="header"></div>
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h6 style="border-left: 5px solid #7F2C2C;padding-left: 15px;display: inline-block;">查看詳情</h6>
+                </div>
+                <div class="card-body caring">
+                    <div id="detailsHeader">
+                        <div class="row">
+                            <div
+                                class="col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-5 offset-lg-0 col-xl-4 offset-xl-0">
+                                <div id="carouselView">
+                                    <div id="carouselBody" class="carousel slide" data-ride="carousel">
+                                        <!-- 指示符 -->
+                                        <ul class="carousel-indicators">
+                                            <li data-target="#carouselBody" data-slide-to="0" class="active">
+                                                <img
+                                                    src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg">
+                                            </li>
+                                            <li data-target="#carouselBody" data-slide-to="1" class="active">
+                                                <img src="../images/searchReturn/demo.png">
+                                            </li>
+                                        </ul>
+
+                                        <!-- 轮播图片 -->
+                                        <div class="carousel-inner">
+                                            <div class="carousel-item active">
+                                                <img decoding="async"
+                                                    src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg">
+                                            </div>
+                                        </div>
+
+                                        <!-- 左右切换按钮 -->
+                                        <a class="carousel-control-prev" href="#carouselBody" data-slide="prev">
+                                            <span class="carousel-control-prev-icon"></span>
+                                        </a>
+                                        <a class="carousel-control-next" href="#carouselBody" data-slide="next">
+                                            <span class="carousel-control-next-icon"></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-7 col-xl-8">
+                                <div class="card mt-1">
+                                    <div class="card-header">
+                                        <div id="source" style="font-size: 16px; font-weight: bold">[来源]： 《简牍》S.6168 (1)</div>
+                                    </div>
+                                    <div class="card-body" style="background: none;box-shadow: none;">
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>簡號</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="code">H45666</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>通稱</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="generalCalledDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>品名</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="name"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>遺址</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="relics"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>時代/中曆</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="easternEraDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>時代/西曆</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="westernEra"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>類型</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="typeDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>形制</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="formDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>紋飾</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="figureDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>材質</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="materialDesc"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="d-flex detailsBox">
+                                                    <div>
+                                                        <span>具體材質</span>
+                                                    </div>
+                                                    <div>
+                                                        <span id="specificMaterial"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="detailsFooter">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 annotations">
+                                <div class="d-flex annotationA" style="max-width: 98%; align-items:stretch;">
+                                    <div>
+                                        <span>釋文<span id="annotationTitle"></span></span>
+                                    </div>
+                                    <div style="font-size: 14px;padding: 4% 0;">
+                                        <pre id="annotation"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-7 col-xl-8">
+                                <div class="card">
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>註釋</span>
+                                                </div>
+                                                <div>
+                                                    <span id="note"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show1">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>度量</span>
+                                                </div>
+                                                <div>
+                                                    <span id="bambooData"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show3">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>字體</span>
+                                                </div>
+                                                <div>
+                                                    <span id="fontDesc"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show4">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>譯文/校記</span>
+                                                </div>
+                                                <div>
+                                                    <span id="annotationProofreading"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show5">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>著錄</span>
+                                                </div>
+                                                <div>
+                                                    <span id="record"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show6">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>單件/合編</span>
+                                                </div>
+                                                <div>
+                                                    <span id="packageDesc"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show7">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>關聯簡號</span>
+                                                </div>
+                                                <div>
+                                                    <span id="associationCode"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show8">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>館藏地點</span>
+                                                </div>
+                                                <div>
+                                                    <span id="collectionLocation"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="show10">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>完殘</span>
+                                                </div>
+                                                <div>
+                                                    <span id="integrality"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>發佈時間</span>
+                                                </div>
+                                                <div>
+                                                    <span id="releaseTime"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div
+                                class="col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-5 offset-lg-0 col-xl-4 offset-xl-0">
+                                <div class="card otherInfoBox h-100">
+                                    <div class="card-body d-flex flex-column"
+                                        style="background: none;box-shadow: none;">
+                                        <div class="d-inline-flex justify-content-between w-100 mt-3 mb-2">
+                                            <h6>研究文獻</h6>
+                                            <a href="searchReturnTable.html" class="text-black-50"
+                                                style="font-size: 14px">更多 ></a>
+                                        </div>
+                                        <div class="list-group mb-auto w-100 meaning" id="docBox">
+                                            <a href="#"
+                                                class="list-group-item list-group-item-action border rounded mb-2 bg-light">甘肃
+                                                简牍 千年遗墨永留长</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--查看圖片-->
+            <div>
+                <div id="imageViewer">
+                </div>
+                <div>
+                        <div id="closeButton"
+                            style="margin-top: 20%;">
+                            <img  src="../images/common/guanbi.png" alt="">
+                        </div>
+                        <div id="closeButton1"
+                            style="margin-top: 22%;">
+                            <img  src="../images/common/fangda.png" alt="">
+                        </div>
+                        <div id="closeButton2"
+                            style="margin-top: 24%;">
+                            <img  src="../images/common/suoxiao.png" alt="">
+                        </div>
+                        <div id="closeButton3"
+                            style="margin-top: 26%;">
+                            <img style="width: 35px;height: 35px;" src="../images/common/chakan.png" alt="">
+                        </div>
+                        <div id="closeButton4"
+                            style="margin-top: 26%;">
+                            <img style="width: 35px;height: 35px;" src="../images/common/yincang.png" alt="">
+                        </div>
+                    </div>
+            </div>
+
+            <!--消息提示-->
+            <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+                <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true" data-delay="3000">
+                    <div class="toast-header">
+                        <strong class="mr-auto">溫馨提醒</strong>
+                        <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="toast-body" id="toastString">
+                        請輸入搜索内容
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+    <script src="../js/common/konva.min.js"></script>
+    <script src="../js/common/viewer.js"></script>
+    <script src="../js/common/ajaxUtils.js"></script>
+    <script src="../js/page/bambooDetails/bambooDetails.js"></script>
+</body>
+
+</html>

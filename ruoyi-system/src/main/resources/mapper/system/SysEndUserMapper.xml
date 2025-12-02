@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysEndUserMapper">
+
+    <resultMap type="SysEndUser" id="SysEndUserResult">
+        <result property="id" column="id"/>
+        <result property="userName" column="user_name"/>
+        <result property="realName" column="real_name"/>
+        <result property="workUnit" column="work_unit"/>
+        <result property="sex" column="sex"/>
+        <result property="phone" column="phone"/>
+        <result property="status" column="status"/>
+        <result property="email" column="email"/>
+        <result property="avatar" column="avatar"/>
+        <result property="country" column="country"/>
+        <result property="address" column="address"/>
+        <result property="vipFlag" column="vip_flag"/>
+        <result property="points" column="points"/>
+        <result property="loginIp" column="login_ip"/>
+        <result property="loginDate" column="login_date"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectSysEndUserVo">
+        select id,
+               user_name,
+               real_name,
+               work_unit,
+               sex,
+               phone,
+               email,
+               status,
+               avatar,
+               country,
+               address,
+               password,
+               vip_flag,
+               points,
+               login_ip,
+               login_date,
+               create_time,
+               update_time
+        from sys_end_user
+    </sql>
+
+    <select id="selectSysEndUserList" parameterType="SysEndUser" resultMap="SysEndUserResult">
+        <include refid="selectSysEndUserVo"/>
+        <where>
+            <if test="userName != null  and userName != ''">and user_name like concat('%', #{userName}, '%')</if>
+            <if test="sex != null  and sex != ''">and sex = #{sex}</if>
+            <if test="phone != null  and phone != ''">and phone = #{phone}</if>
+            <if test="status != null  and status != ''">and status = #{status}</if>
+            <if test="email != null  and email != ''">and email = #{email}</if>
+        </where>
+    </select>
+
+    <select id="selectSysEndUserById" parameterType="Long" resultMap="SysEndUserResult">
+        <include refid="selectSysEndUserVo"/>
+        where id = #{id}
+    </select>
+    <select id="getUserByPhone"  resultMap="SysEndUserResult">
+        <include refid="selectSysEndUserVo"/>
+        where phone = #{phone}
+    </select>
+    <select id="getUserByName"  resultMap="SysEndUserResult">
+        <include refid="selectSysEndUserVo"/>
+        where user_name = #{username}
+    </select>
+    <select id="checkUserName" resultType="java.lang.Integer">
+        select count(1)
+        from sys_end_user
+        where user_name = #{userName}
+    </select>
+    <select id="checkPhone" parameterType="SysEndUser" resultType="java.lang.Integer">
+        select count(1)
+        from sys_end_user
+        where phone = #{phone}
+        and user_name != #{userName}
+    </select>
+    <select id="getUserByEmail"  resultMap="SysEndUserResult">
+        <include refid="selectSysEndUserVo"/>
+        where email = #{email}
+    </select>
+
+    <insert id="insertSysEndUser" parameterType="SysEndUser" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_end_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="realName != null and realName != ''">real_name,</if>
+            <if test="workUnit != null and workUnit != ''">work_unit,</if>
+            <if test="sex != null and sex != ''">sex,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="email != null">email,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="country != null and country != ''">country,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="loginIp != null">login_ip,</if>
+            <if test="loginDate != null">login_date,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="realName != null and realName != ''">#{realName},</if>
+            <if test="workUnit != null and workUnit != ''">#{workUnit},</if>
+            <if test="sex != null and sex != ''">#{sex},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="email != null">#{email},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="country != null and country != ''">#{country},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="loginIp != null">#{loginIp},</if>
+            <if test="loginDate != null">#{loginDate},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSysEndUser" parameterType="SysEndUser">
+        update sys_end_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="realName != null and realName != ''">real_name = #{realName},</if>
+            <if test="workUnit != null and workUnit != ''">work_unit = #{workUnit},</if>
+            <if test="sex != null and sex != ''">sex = #{sex},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="country != null and country != ''">country = #{country},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="loginIp != null">login_ip = #{loginIp},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="loginDate != null">login_date = #{loginDate},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="login">
+        update sys_end_user
+        set login_ip   = #{ip},
+            login_date = now()
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysEndUserById" parameterType="Long">
+        delete
+        from sys_end_user
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSysEndUserByIds" parameterType="String">
+        delete from sys_end_user where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

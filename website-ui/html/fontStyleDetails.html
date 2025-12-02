@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-字形詳情</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/fontStyleDetails/fontStyleDetails.css">
+    <link rel="stylesheet" href="../css/bootstrap/viewer.css">
+</head>
+<body>
+<div>
+    <div id="header"></div>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h6 style="border-left: 5px solid #7F2C2C;padding-left: 15px;display: inline-block;">查看詳情</h6>
+            </div>
+            <div class="card-body caring" style="margin-bottom: 106px;">
+                <div id="detailsHeader">
+                    <div class="row">
+                        <div class="col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-5 offset-lg-0 col-xl-4 offset-xl-0">
+                            <div id="carouselView">
+                                <div id="carouselBody" class="carousel slide" data-ride="carousel">
+                                    <!-- 指示符 -->
+                                    <ul class="carousel-indicators">
+                                        <li data-target="#carouselBody" data-slide-to="0" class="active">
+                                            <img src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg">
+                                        </li>
+                                        <li data-target="#carouselBody" data-slide-to="1" class="active">
+                                            <img src="../images/searchReturn/demo.png">
+                                        </li>
+                                    </ul>
+
+                                    <!-- 轮播图片 -->
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                            <img decoding="async"
+                                                 src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg">
+                                        </div>
+                                        <div class="carousel-item">
+                                            <img decoding="async"
+                                                 src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg">
+                                        </div>
+                                    </div>
+
+                                    <!-- 左右切换按钮 -->
+                                    <!-- <a class="carousel-control-prev" href="#carouselBody" data-slide="prev">
+                                        <span class="carousel-control-prev-icon"></span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#carouselBody" data-slide="next">
+                                        <span class="carousel-control-next-icon"></span>
+                                    </a> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12 col-lg-7 col-xl-8">
+                            <div class="card mt-1">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-end">
+                                        <h6 class="d-inline-block font-weight-bold" id="chineseName"
+                                            style="font-size: 18px">簡牘</h6>
+                                        <h6 class="d-inline-block mr-auto ml-3" style="font-size: 16px">
+                                            相關詞知識拓展</h6>
+                                        <!-- <h6 class="d-inline-block text-right" id="pageView" style="font-size: 14px">瀏覽量:
+                                            136</h6> -->
+                                    </div>
+                                    <div id="source">[来源]： 《简牍》S.6168 (1)</div>
+                                </div>
+                                <div class="card-body" style="background: none;box-shadow: none;">
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>字形編碼</span>
+                                                </div>
+                                                <div>
+                                                    <span id="code"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>關聯簡號</span>
+                                                </div>
+                                                <div class="association" >
+                                                    <span style="color: #1a73eb;" id="associationCode" onclick="associatedNumber(this)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>隸定</span>
+                                                </div>
+                                                <div>
+                                                    <span id="chineseCharacter"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>釋文</span>
+                                                </div>
+                                                <div>
+                                                    <span id="annotation"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>拼音</span>
+                                                </div>
+                                                <div>
+                                                    <span id="pinyin"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>字體</span>
+                                                </div>
+                                                <div>
+                                                    <span id="fontDesc"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <div class="d-flex detailsBox">
+                                                <div>
+                                                    <span>發佈時間</span>
+                                                </div>
+                                                <div>
+                                                    <span id="releaseTime"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--查看圖片-->
+        <div class="modal fade" id="myModal">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">简牍照片</h4>
+                        <button type="button" class="close" data-dismiss="modal" onclick="imgBoxClose()">&times;</button>
+                    </div>
+
+                    <div class="modal-body" id="bambooImg">
+                        <img src="https://picnew13.photophoto.cn/20190403/qiyewenhuagaodulizhihaibao-32595029_1.jpg"
+                        class="w-100 h-100" style="object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--消息提示-->
+        <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+            <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true" data-delay="3000">
+                <div class="toast-header">
+                    <strong class="mr-auto">溫馨提醒</strong>
+                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="toast-body" id="toastString">
+                    請輸入搜索内容
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</div>
+<script src="../js/common/ajaxUtils.js"></script>
+<script src="../js/page/fontStyleDetails/fontStyleDetails.js"></script>
+<script src="../js/common/viewer.js"></script>
+</body>
+</html>

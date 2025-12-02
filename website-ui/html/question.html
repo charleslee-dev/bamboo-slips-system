@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡牘學術資源數據共享平台-问题反馈</title>
+    <meta name="viewport" content="簡牘學術資源數據共享平台">
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <script src="../js/JQuery/jquery-3.7.0.js"></script>
+    <script src="../js/bootstrap/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="../css/page/loginAndRegedit/activation.css">
+    <link href="../js/quill/quill.snow.css" rel="stylesheet">
+    <script src="../js/quill/quill.js"></script>
+    <script src="../js/quill/image-upload.min.js"></script>
+    <script src="../js/quill/image-drop.min.js"></script>
+    <script src="../js/quill/image-resize.min.js"></script>
+</head>
+
+<body>
+<div>
+    <div id="header"></div>
+    <div class="container customContainer">
+        <div class="card w-100">
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-home-tab" data-toggle="tab" data-target="#nav-home"
+                            type="button" role="tab" aria-controls="nav-home" aria-selected="true">問題反饋
+                    </button>
+                    <button class="nav-link" id="nav-profile-tab" data-toggle="tab" data-target="#nav-profile"
+                            type="button" role="tab" aria-controls="nav-profile" aria-selected="false" onclick="getQuestionList()">我的反饋
+                    </button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                    <div class="card-body">
+                        <form id="form" class="was-validated" novalidate>
+                            <div class="form-group">
+                                <label for="type">問題分類：</label>
+                                <select type="" class="form-control" placeholder="請選擇問題分類" id="type" required>
+                                    <option value="">請選擇問題分類</option>
+                                    <option value="1">內容問題</option>
+                                    <option value="2">使用問題</option>
+                                    <option value="3">改進建議</option>
+                                </select>
+                                <div class="invalid-feedback">請選擇問題分類</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="workUnit">問題描述 :</label>
+                                <div id="toolbar">
+                                    <span class="ql-formats">
+                                      <select class="ql-font"></select>
+                                      <select class="ql-size"></select>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-bold"></button>
+                                      <button class="ql-italic"></button>
+                                      <button class="ql-underline"></button>
+                                      <button class="ql-strike"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <select class="ql-color"></select>
+                                      <select class="ql-background"></select>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-script" value="sub"></button>
+                                      <button class="ql-script" value="super"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-header" value="1"></button>
+                                      <button class="ql-header" value="2"></button>
+                                      <button class="ql-blockquote"></button>
+                                      <button class="ql-code-block"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-list" value="ordered"></button>
+                                      <button class="ql-list" value="bullet"></button>
+                                      <button class="ql-indent" value="-1"></button>
+                                      <button class="ql-indent" value="+1"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-direction" value="rtl"></button>
+                                      <select class="ql-align"></select>
+                                    </span>
+                                    <span class="ql-formats">
+                                      <button class="ql-link"></button>
+                                      <button class="ql-image"></button>
+                                    </span>
+                                </div>
+                                <div id="editor"></div>
+                                <button type="button" class="btn"
+                                        style="width: 100%;height: 50px;background-color: #7F2C2C;color: white; margin-top: 20px"
+                                        onclick="doSubmit()">提交
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                    <div class="card-body">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                            <tr>
+                                <th scope="col" width="150">問題分類</th>
+                                <th scope="col" width="500">問題描述</th>
+                                <th scope="col">反饋結果</th>
+                            </tr>
+                            </thead>
+                            <tbody class="QuestionList">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--消息提示-->
+    <div class="position-fixed" style="width: 15vw;top: 45px;right: 30px;">
+        <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true"
+             data-delay="3000">
+            <div class="toast-header">
+                <strong class="mr-auto">溫馨提醒</strong>
+                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body" id="toastString">
+
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</div>
+<script src="../js/common/ajaxUtils.js"></script>
+<script src="../js/page/loginAndRegedit/question.js"></script>
+</body>
+
+</html>
+<style>
+    .customContainer .nav {
+        box-shadow: none;
+    }
+
+    .customContainer .card-body {
+        padding: 30px 20px 50px 20px;
+    }
+
+    .customContainer #editor {
+        height: 350px;
+    }
+    .customContainer .QuestionList img{
+        max-width: 400px;
+    }
+</style>

@@ -1,0 +1,92 @@
+<link rel="stylesheet" href="../css/page/common/header.css">
+
+<div id="nav-header">
+    <div class="container">
+        <nav class="navbar navbar-expand-md">
+            <div class="navbar-collapse" id="collapsibleNavbar" style="display: flex;justify-content: space-between;">
+                <img src="../images/common/navBG-New.png" class="navbar-brand align-self-end col-8 col-xl-4 col-sm-6 col-lg-5 col-sm-6" style="padding-left: 0;" onclick="Index()"></img>
+
+                <div>
+                    <div class="my-2 my-lg-0 " id="userInfo">
+                        <span style="color: #fff;">
+                            歡迎您，
+                        </span>
+                        <div class="dropdown" id="dropdownId">
+                            <button class="dropdown_button" style="background-color: #7F2C2C;">
+                                <span style="color: #fff;cursor: pointer;margin-top:10px" href="#" id="username">
+                                </span>
+                                <img src="../images/common/caret-down.png"  style="padding-bottom: 3px;width:20px;height:20px;line-height: 10px;"/>
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="personal.html">我的信息</a>
+                                <a href="question.html">問題反饋</a>
+<!--                              <a href="submission.html">我的投稿</a>-->
+                                <a href="passeordEdit.html">修改密碼</a>
+                                <a href="#" onclick="exit()">退出登錄</a>
+                            </div>
+                          </div>
+                    </div>
+                    <div class="d-flex" id="menu-nav">
+                        <ul class="nav">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="../index.html">首頁</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnBig.html">實物庫</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnLittle.html">釋文庫</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnLittleFont.html">字形庫</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnDescription.html">著錄庫</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnTable.html">文獻庫</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="searchReturnProfessor.html">專家庫</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </div>
+</div>
+<div class="modal" tabindex="-1" id="lockModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">系统消息</h5>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        因您訪問過於頻繁，觸發系統安全機製，請輸入驗證碼進行解鎖，給您造成不便敬請諒解！
+                    </div>
+                    <div class="form-group">
+                        <label>請輸入驗證碼 :</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control " placeholder="請輸入驗證碼" id="unlockCode" />
+                            <div class="input-group-append unlock-code">
+                                <img id="unlockCodeImg" src="" style="cursor: pointer; vertical-align: middle; height: 38px; margin-left: 20px" onclick="resetLockCode()">
+                            </div>
+                            <input type="hidden" id="unlockUUID">
+                        </div>
+                    </div>
+                </form>
+                <div id="errorMsg" style="color: red; height: 30px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="unlockConfine()" class="btn btn-primary">發送驗證身份</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../js/page/other/header.js"></script>
+
+

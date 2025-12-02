@@ -1,0 +1,75 @@
+/*主体背景*/
+body {
+    background-image: url('../../../images/searchReturn/returnBg.png');
+    background-repeat: no-repeat;
+    /* 设置背景图片填充整个窗口 */
+    background-size: cover;
+}
+/*卡片样式*/
+.card {
+    border: 15px solid transparent;
+    border-image: url("../../../images/searchReturn/ing.png") 15 repeat;
+    background-size:100% 100%;
+    /* background: white; */
+    /* border: none; */
+    margin-top: 5%;
+    margin-bottom: 8%;
+    /* border-radius: 10px; */
+}
+.card-header {
+    background: none;
+    border: none;
+    text-align: center;
+}
+.card-header h4 {
+    color: #666666;
+}
+.card-footer {
+    background: none;
+    border: none;
+}
+.card-body{
+    padding-top: 0;
+    min-height: 50vh;
+}
+.card-body p,label{
+    font-size: 14px;
+    line-height: 25px;
+    margin-bottom: 0.3rem;
+}
+.downloadInfo {
+
+}
+.downloadInfo p{
+    display: inline-block;
+}
+.downloadInfo img {
+    margin-right: 10px;
+}
+.downloadInfo button:nth-child(1) {
+    background-color: #9E744E;
+}
+.downloadInfo button:nth-child(2) {
+    background: none;
+    border: 2px solid #9E744E;
+    color: #9E744E;
+    margin-left: 10px;
+}
+.hrStyle {
+    display: flex;
+    flex-direction: row;
+}
+
+.hrStyle:before, .hrStyle:after {
+    content: "";
+    flex: 1 1;
+    border-bottom: 2px dotted #000;
+    margin: auto 20px;
+}
+.nav-tabs .nav-link {
+    color: black;
+}
+.nav-tabs .nav-link.active {
+    background-color: #4087FF;
+    color: white;
+}

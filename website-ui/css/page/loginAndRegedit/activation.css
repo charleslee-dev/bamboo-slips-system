@@ -1,0 +1,80 @@
+/*主体背景*/
+body {
+    background-image: url('../../../images/loginAndRegedit/logoBg.png');
+    background-repeat: no-repeat;
+    /* 设置背景图片填充整个窗口 */
+    background-size: cover;
+}
+
+/*原生样式拓展*/
+.customContainer {
+    margin-top: 2%;
+    margin-bottom: 2%;
+    min-height: 80vh;
+}
+
+/*卡片*/
+.card {
+    /*border-radius: 30px;*/
+    box-shadow: 3px 3px 12px gray;
+    border: 15px solid transparent;
+    border-image: url("../../../images/searchReturn/ing.png") 15 repeat;
+}
+
+.card-body {
+    padding: 30px 55px 62px 55px;
+}
+
+.input-group * {
+    height: 45px;
+}
+
+.input-left {
+    border-left: none;
+}
+
+.input-right {
+    border-right: none;
+}
+
+.input-right-group {
+    border-right: none;
+    background: none;
+}
+
+.input-left-group {
+    border-left: none;
+    background: none;
+    padding: 0;
+}
+
+#collapsibleNavbar div a:nth-child(1) {
+    /* padding: 9px 5px;
+    border-radius: 50%;
+    font-size: 14px; */
+}
+
+#collapsibleNavbar div a:nth-child(2) {
+    /* padding: 9px 5px;
+    border-radius: 50%; */
+    font-size: 14px;
+    /* display: none; */
+}
+.inputImg{
+    margin-left: 20px;
+    width: 100px;
+    height: 100px;
+    background-image: url('/images/loginAndRegedit/shangchuan.png');
+    background-size: cover;
+
+}
+/* 免責聲明 */
+.disclaimers{
+    margin-left: 50%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+}
