@@ -1,10 +1,10 @@
 # 数据源配置
 db:
-    url: 124.152.131.117
-    port: 13306
+    url: 127.0.0.1
+    port: 3306
     database: bamboo_slips_system
     username: root
-    password: heyue@126.com
+    password: 123456
 spring:
     datasource:
         type: com.alibaba.druid.pool.DruidDataSource
